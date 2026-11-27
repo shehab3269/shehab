@@ -391,6 +391,7 @@
     </a>
 
     <nav class="nav" id="nav">
+      <a href="media.html" data-i18n="navMedia">الميديا باير</a>
       <a href="#services" data-i18n="navServices">الخدمات</a>
       <a href="#work" data-i18n="navWork">الشغل</a>
       <a href="#about" data-i18n="navAbout">عنّي</a>
@@ -400,7 +401,7 @@
 
     <div class="hdr-actions">
       <button type="button" class="lang-btn" id="langBtn">EN</button>
-      <a class="btn btn--dark btn--sm" href="#contact" data-i18n="navCta">كلّمني</a>
+      <a class="btn btn--primary btn--sm" href="media.html#book" data-i18n="navCta">استشارة مجانية</a>
       <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -411,11 +412,12 @@
   <!-- ============ hero ============ -->
   <section class="hero">
     <div class="container">
-      <p class="label rv" data-i18n="heroLabel">ماركتنج مانجر · media buyer</p>
+      <p class="label rv" data-i18n="heroLabel">ماركتنج مانجر · media buyer من 2021</p>
       <h1 class="rv" data-i18n="heroTitle">بحوّل ميزانية الإعلان لنتائج تقدر تقيسها</h1>
       <p class="lede rv" data-i18n="heroLede">بشتغل مع شركات وعلامات تجارية على إدارة الحملات الإعلانية على Meta و TikTok و Google — من الاستهداف والتجريب لحد التحسين والتوسّع. ومعايا كام تطبيق اتبني بـ Flutter.</p>
       <div class="hero-cta rv">
-        <a class="btn btn--primary" href="#services" data-i18n="heroCta1">شوف الخدمات</a>
+        <a class="btn btn--primary" href="media.html" data-i18n="heroCta3">شوف نتايج الميديا باير</a>
+        <a class="btn btn--ghost" href="#services" data-i18n="heroCta1">شوف الخدمات</a>
         <a class="btn btn--ghost" href="#contact" data-i18n="heroCta2">كلّمني</a>
       </div>
       <p class="hero-note rv"><span class="dot"></span><span data-i18n="heroNote">متاح لمشروع جديد</span></p>
@@ -476,7 +478,7 @@
 
       <div class="about">
         <div class="rv">
-          <p data-i18n="aboutP1">اسمي شهاب مدحت. دلوقتي شغال marketing manager في شركة ماركتينج، وبنفسي بشتغل media buyer لعلامات تجارية على Meta و TikTok و Google.</p>
+          <p data-i18n="aboutP1">اسمي شهاب مدحت. بشتغل media buying من 2021 لعلامات تجارية على Meta و TikTok و Google و Snapchat، ودلوقتي marketing manager في شركة ماركتينج.</p>
           <p data-i18n="aboutP2">من 2022 وأنا بصنّع محتوى — أكتر من 99 فيديو. ومن 2023 ببني تطبيقات Flutter — أكتر من 10 تطبيق اتنشر.</p>
           <p data-i18n="aboutP3">الشغل بيجمع الاتنين: بتعرف تقنّع الناس بالمحتوى، وبتعرف تدّي الرسالة مساحة تشتغل عليها بإعلان.</p>
         </div>
@@ -547,7 +549,7 @@ const STATS = [
   { n: 99,   suffix: "+", label: { ar: "فيديو منشور",       en: "videos published" } },
   { n: 10,   suffix: "+", label: { ar: "تطبيق منشور",       en: "apps shipped" } },
   { n: 25,   suffix: "+", label: { ar: "استراتيجية محتوى",  en: "content strategies" } },
-  { n: 2022, suffix: "",  label: { ar: "بتاني في المجال ده", en: "creating since" } }
+  { n: 2021, suffix: "",  label: { ar: "في الميديا بايرينج", en: "in media buying since" } }
 ];
 
 const TICKER = [
@@ -611,6 +613,7 @@ const WORK = [
 ];
 
 const TIMELINE = [
+  { year: "2021", ar: "بدأ الميديا بايرينج",                   en: "Started media buying" },
   { year: "2022", ar: "بدأ صناعة المحتوى",                    en: "Started creating content" },
   { year: "2023", ar: "أول تطبيق Flutter",                    en: "First Flutter app" },
   { year: "الآن", ar: "marketing manager + media buyer",      en: "Marketing manager + media buyer" }
@@ -637,12 +640,14 @@ const I18N = {
     desc: "ماركتنج مانجر و media buyer — إدارة حملات إعلانية على Meta و TikTok و Google، صناعة محتوى، وتطوير تطبيقات Flutter.",
     brand: "شهاب مدحت",
     navServices: "الخدمات", navWork: "الشغل", navAbout: "عنّي",
-    navProcess: "السيرورة", navContact: "تواصل", navCta: "كلّمني",
+    navProcess: "السيرورة", navContact: "تواصل", navCta: "استشارة مجانية",
+    navMedia: "الميديا باير",
 
-    heroLabel: "ماركتنج مانجر · media buyer",
+    heroLabel: "ماركتنج مانجر · media buyer من 2021",
     heroTitle: "بحوّل ميزانية الإعلان لنتائج تقدر تقيسها",
     heroLede: "بشتغل مع شركات وعلامات تجارية على إدارة الحملات الإعلانية على Meta و TikTok و Google — من الاستهداف والتجريب لحد التحسين والتوسّع. ومعايا كام تطبيق اتبني بـ Flutter.",
     heroCta1: "شوف الخدمات", heroCta2: "كلّمني",
+    heroCta3: "شوف نتايج الميديا باير",
     heroNote: "متاح لمشروع جديد",
 
     secServices: "الخدمات",
@@ -659,7 +664,7 @@ const I18N = {
 
     secAbout: "عنّي",
     aboutTitle: "مين ورا الشغل ده",
-    aboutP1: "اسمي شهاب مدحت. دلوقتي شغال marketing manager في شركة ماركتينج، وبنفسي بشتغل media buyer لعلامات تجارية على Meta و TikTok و Google.",
+    aboutP1: "اسمي شهاب مدحت. بشتغل media buying من 2021 لعلامات تجارية على Meta و TikTok و Google و Snapchat، ودلوقتي marketing manager في شركة ماركتينج.",
     aboutP2: "من 2022 وأنا بصنّع محتوى — أكتر من 99 فيديو. ومن 2023 ببني تطبيقات Flutter — أكتر من 10 تطبيق اتنشر.",
     aboutP3: "الشغل بيجمع الاتنين: بتعرف تقنّع الناس بالمحتوى، وبتعرف تدّي الرسالة مساحة تشتغل عليها بإعلان.",
 
@@ -683,12 +688,14 @@ const I18N = {
     desc: "Marketing manager and media buyer — Meta, TikTok and Google campaigns, content creation, and Flutter app development.",
     brand: "Shehab Medhat",
     navServices: "Services", navWork: "Work", navAbout: "About",
-    navProcess: "Process", navContact: "Contact", navCta: "Let's talk",
+    navProcess: "Process", navContact: "Contact", navCta: "Free consult",
+    navMedia: "Media Buying",
 
-    heroLabel: "Marketing manager · Media buyer",
+    heroLabel: "Marketing manager · Media buyer since 2021",
     heroTitle: "I turn ad budgets into results you can measure",
     heroLede: "I work with brands on Meta, TikTok and Google campaigns — targeting, testing, optimising and scaling. Plus a handful of Flutter apps I've built.",
     heroCta1: "See services", heroCta2: "Let's talk",
+    heroCta3: "See media buying results",
     heroNote: "Available for a new project",
 
     secServices: "Services",
@@ -705,7 +712,7 @@ const I18N = {
 
     secAbout: "About",
     aboutTitle: "Who's behind the work",
-    aboutP1: "I'm Shehab Medhat. I'm a marketing manager at a marketing company, and I also run media buying for brands on Meta, TikTok and Google.",
+    aboutP1: "I'm Shehab Medhat. I've been running media buying since 2021 for brands on Meta, TikTok, Google and Snapchat, and I'm now a marketing manager at a marketing company.",
     aboutP2: "I've been making content since 2022 — 99+ videos. And building Flutter apps since 2023 — 10+ shipped.",
     aboutP3: "The two feed each other: knowing how to convince people with content, and knowing how to give that message room to work as an ad.",
 
