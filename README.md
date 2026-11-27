@@ -4,7 +4,7 @@
 
 **The official personal website & portfolio** of Shehab Medhat.
 
-Flutter Fullstack Developer & Content Creator · Apps + Content Strategy
+Marketing Manager & Media Buyer · Flutter Apps + Content
 
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)](https://dart.dev)
@@ -20,24 +20,26 @@ Flutter Fullstack Developer & Content Creator · Apps + Content Strategy
 
 ## ✨ About This Site
 
-A hand-crafted personal portfolio that showcases my work as a **Flutter
-fullstack developer & content creator**. Highlights:
+A bilingual (Arabic-first, English toggle) personal site that covers both
+halves of my work — **marketing manager & media buyer** for clients, and
+**Flutter apps** as portfolio. Highlights:
 
-- 🚀 **Products** — creator of **Tagit ERP** and **CodeQ**
-- 📱 **App Dev** — Flutter apps (iOS + Android) from idea to launch
-- 🎯 **Content Strategy** — positioning, monthly plans, hooks & scripts
-- 🧩 **Stack** — Flutter, Dart, JavaScript, TypeScript, MongoDB and REST APIs
-- 🎨 **Design** — clean, responsive, and fast-loading
+- 📣 **Media Buying** — Meta, TikTok, Google and Snapchat campaigns
+- 📈 **Marketing Management** — strategy, planning and reporting
+- 🎯 **Content** — 99+ videos and 25+ content strategies since 2022
+- 📱 **App Dev** — 10+ Flutter apps (iOS + Android) from idea to launch
+- 🌍 **Bilingual** — Arabic-first RTL with a one-click English toggle
 - 🔍 **SEO-ready** — proper meta tags, canonical URL & robots
 
 ## 🛠️ Built With
 
-| Layer      | Technology                         |
-| ---------- | ---------------------------------- |
-| Markup     | HTML5                              |
-| Styling    | CSS3 (custom styles.css)           |
-| Behavior   | Vanilla JavaScript (script.js)     |
-| Hosting    | Static — deploy anywhere          |
+| Layer      | Technology                                    |
+| ---------- | --------------------------------------------- |
+| Markup     | HTML5                                         |
+| Styling    | CSS3 (inline per page)                        |
+| Behavior   | Vanilla JavaScript (inline per page)          |
+| Type       | Inter + Tajawal (Google Fonts)                |
+| Hosting    | Vercel — static                              |
 
 ## 🚀 Local Development
 

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — Shehab Medhat</title>
-<meta name="description" id="metaDesc" content="Apps and projects built by Shehab Medhat (shijz) — Flutter developer and content creator.">
+<title id="metaTitle">التطبيقات — شهاب مدحت</title>
+<meta name="description" id="metaDesc" content="تطبيقات ومشاريع بناها شهاب مدحت — مطوّر Flutter و marketing manager و media buyer.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Shehab Medhat">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#101c17">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f3ed">
 <link rel="canonical" href="https://shehab-medhat.site/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shehab Medhat">
 <meta property="og:title" content="Projects — Shehab Medhat">
-<meta property="og:description" content="Apps and projects built by Shehab Medhat — Flutter developer and content creator.">
+<meta property="og:description" content="Apps and projects built by Shehab Medhat — Flutter developer and marketing manager.">
 <meta property="og:url" content="https://shehab-medhat.site/projects.html">
 <meta property="og:image" content="https://shehab-medhat.site/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,370 +26,286 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg: #101c17;
-    --surface: #17251e;
-    --surface-2: #1d2e25;
-    --border: #2c4237;
-    --text: #ebe4d4;
-    --text-muted: #93a89b;
-    --accent: #e8a33d;
-    --accent-soft: #6fa787;
-    --font-ui: 'JetBrains Mono', monospace;
-    --font-body: 'IBM Plex Sans', sans-serif;
-  }
-  html[lang="ar"]{
-    --font-ui: 'IBM Plex Sans Arabic', sans-serif;
-    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    --bg: #f6f3ed;
+    --bg-2: #efeae1;
+    --card: #ffffff;
+    --ink: #17140f;
+    --ink-2: #3b352c;
+    --muted: #6f675c;
+    --line: #e4ded3;
+    --line-2: #d6cec0;
+    --accent: #ff4d17;
+    --accent-dk: #e03f0c;
+    --dark: #17140f;
+    --radius: 14px;
+    --max: 1180px;
+    --pad: clamp(18px, 5vw, 56px);
+    --mono: 'Inter', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
   }
   *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust:100%; }
   html,body{ margin:0; padding:0; }
   body{
-    background:
-      radial-gradient(circle at 20% -10%, rgba(232,163,61,0.10), transparent 45%),
-      radial-gradient(circle at 85% 110%, rgba(111,167,135,0.14), transparent 50%),
-      linear-gradient(180deg, #0d1712 0%, #101c17 45%, #0c1712 100%);
-    background-attachment: fixed;
-    color: var(--text);
-    font-family: var(--font-body);
-    font-weight: 500;
-    min-height: 100vh;
-    line-height: 1.7;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing: antialiased;
     padding-bottom: 40px;
   }
-  html[lang="ar"] body{ line-height: 1.9; letter-spacing: 0; }
+  html[lang="ar"] body{ line-height:1.85; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  ::selection{ background: var(--accent); color:#fff; }
 
-  .pbar{
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 12px 5vw;
-    background: rgba(13,23,18,.88);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .pbar a.home{
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--text);
-    text-decoration: none;
-    font-family: var(--font-ui);
-    font-size: 12.5px;
-    font-weight: 700;
-  }
-  .pbar a.home:hover{ color: var(--accent); }
-  .pbar a.home img{ width: 22px; height: 22px; border-radius: 5px; display: block; }
-  .pbar .pbar-right{ margin-left: auto; display: flex; gap: 6px; align-items: center; }
-  html[dir="rtl"] .pbar .pbar-right{ margin-left: 0; margin-right: auto; }
+  .container{ max-width: var(--max); margin:0 auto; padding-inline: var(--pad); }
 
+  /* ---------- bar ---------- */
+  .bar{
+    position: sticky; top:0; z-index:50;
+    background: rgba(246,243,237,.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{ display:flex; align-items:center; gap:16px; min-height:66px; }
+  .brand{
+    display:inline-flex; align-items:center; gap:10px;
+    text-decoration:none; color:var(--ink);
+    font-weight:800; font-size:16px;
+  }
+  .brand img{ width:30px; height:30px; border-radius:8px; }
+  .bar-actions{ margin-inline-start:auto; display:flex; align-items:center; gap:10px; }
   .lang-btn{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-family: var(--font-ui);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: color .15s, border-color .15s, background .15s;
+    background:transparent; border:1px solid var(--line-2); color:var(--ink-2);
+    font-family:inherit; font-size:13px; font-weight:700;
+    padding:8px 13px; border-radius:999px; cursor:pointer;
+    transition: color .2s, border-color .2s;
   }
-  .lang-btn:hover{ color: var(--accent); border-color: var(--accent); }
-  .lang-btn.is-on{ color: var(--accent); border-color: var(--accent); background: rgba(232,163,61,.10); }
-
-  .wrap{ max-width: 1080px; margin: 0 auto; padding: 26px 5vw 0; }
-
-  .comment{
-    font-family: var(--font-ui);
-    font-size: 13px;
-    color: var(--text-muted);
-    margin: 0 0 6px;
+  .lang-btn:hover{ color:var(--accent); border-color:var(--accent); }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:13px 25px; border-radius:999px;
+    font-family:inherit; font-weight:700; font-size:15px; line-height:1.2;
+    text-decoration:none; border:1px solid transparent; cursor:pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    white-space:nowrap;
   }
-  .comment .pr{ color: var(--accent); margin-right: 8px; }
-  html[dir="rtl"] .comment .pr{ margin-right: 0; margin-left: 8px; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn--dark{ background:var(--ink); color:#fff; }
+  .btn--dark:hover{ background:#000; }
+  .btn--sm{ padding:9px 16px; font-size:13.5px; }
 
+  /* ---------- head ---------- */
+  .head{ padding-top: clamp(40px,7vw,84px); }
+  .label{
+    font-family:var(--mono);
+    font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 18px;
+    display:inline-flex; align-items:center; gap:10px;
+  }
+  .label::before{ content:""; width:26px; height:2px; background:var(--accent); display:block; }
+  html[lang="ar"] .label{ letter-spacing:0; text-transform:none; font-size:14px; font-family:var(--sans); }
   h1{
-    font-family: var(--font-ui);
-    font-size: clamp(26px, 5vw, 36px);
-    font-weight: 700;
-    margin: 0 0 6px;
-    letter-spacing: -0.5px;
-    color: var(--text);
+    font-size:clamp(2.2rem,5.6vw,4.2rem); font-weight:800;
+    line-height:1.06; letter-spacing:-.038em; margin:0 0 16px; max-width:900px;
   }
-  html[lang="ar"] h1{ letter-spacing: 0; }
-  .lede{
-    color: var(--text-muted);
-    font-size: 15.5px;
-    max-width: 640px;
-    margin: 0 0 26px;
-  }
+  html[lang="ar"] h1{ letter-spacing:0; line-height:1.3; }
+  .lede{ color:var(--muted); font-size:17.5px; max-width:62ch; margin:0 0 clamp(34px,5vw,56px); }
+  html[lang="ar"] .lede{ line-height:1.95; }
 
+  .sec-label{
+    font-family:var(--mono); font-size:12.5px; font-weight:700;
+    letter-spacing:.14em; color:var(--accent);
+    margin: clamp(44px,6vw,72px) 0 20px;
+  }
+  html[lang="ar"] .sec-label{ letter-spacing:0; font-family:var(--sans); font-size:14px; }
+
+  /* ---------- cards ---------- */
   .pcard{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 18px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; margin-bottom:20px;
+    transition: border-color .25s ease, box-shadow .25s ease;
   }
-  .phead{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  .pname{
-    font-family: var(--font-ui);
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .pcard:hover{ border-color:var(--line-2); box-shadow:0 26px 50px -34px rgba(23,20,15,.45); }
+  .phead{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:9px; }
+  .pname{ font-family:var(--mono); font-size:18px; font-weight:800; letter-spacing:-.02em; }
+  html[lang="ar"] .pname{ font-family:var(--sans); letter-spacing:0; }
   .ptag{
-    font-family: var(--font-ui);
-    font-size: 11px;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2px 9px;
+    font-family:var(--mono); font-size:11.5px; color:var(--muted);
+    border:1px solid var(--line-2); border-radius:999px; padding:3px 11px;
   }
-  .pdesc{
-    color: var(--text);
-    font-size: 14.5px;
-    margin: 0 0 12px;
-    max-width: 72ch;
-  }
-  .ptech{ display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  html[lang="ar"] .ptag{ font-family:var(--sans); font-size:12.5px; }
+  .pdesc{ color:var(--ink-2); font-size:15.5px; margin:0 0 14px; max-width:72ch; }
+  html[lang="ar"] .pdesc{ line-height:1.9; }
+  .ptech{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px; }
   .tech{
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent-soft);
-    background: rgba(111,167,135,.08);
-    border: 1px solid rgba(111,167,135,.24);
-    border-radius: 5px;
-    padding: 3px 8px;
+    font-family:var(--mono); font-size:11.5px; color:#8a5a2b;
+    background:rgba(255,77,23,.08); border:1px solid rgba(255,77,23,.24);
+    border-radius:6px; padding:3px 9px;
   }
-
   .shots-label{
-    font-family: var(--font-ui);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin: 2px 0 10px;
-    text-transform: lowercase;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    margin:0 0 12px; letter-spacing:.1em; text-transform:uppercase;
   }
-  .shots-label::before{ content: "$ "; color: var(--accent); }
+  html[lang="ar"] .shots-label{ letter-spacing:0; text-transform:none; font-family:var(--sans); font-size:13.5px; }
+  .shots-label::before{ content:"$ "; color:var(--accent); }
 
-  .shots{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-  }
+  .shots{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
   .shots button{
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--surface-2);
-    cursor: zoom-in;
-    aspect-ratio: 720 / 1600;
-    line-height: 0;
-    transition: border-color .2s, transform .2s;
+    display:block; width:100%; padding:0;
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    background:var(--bg-2); cursor:zoom-in;
+    aspect-ratio:720/1600; line-height:0;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .shots button:hover{ border-color: var(--accent); transform: translateY(-3px); }
-  .shots img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shots button:hover{
+    border-color:var(--accent); transform:translateY(-4px);
+    box-shadow:0 22px 40px -26px rgba(23,20,15,.55);
+  }
+  .shots img{ width:100%; height:100%; object-fit:cover; display:block; }
 
-  /* --- featured project --- */
+  /* featured */
   .pcard--feature{
-    padding-top: 0;
+    padding-top:0;
     background:
-      radial-gradient(85% 65% at 88% -12%, rgba(232,163,61,.18), transparent 62%),
-      radial-gradient(70% 60% at 0% 110%, rgba(111,167,135,.12), transparent 60%),
-      var(--surface);
-    border-color: rgba(232,163,61,.36);
-    box-shadow: 0 26px 60px -34px rgba(0,0,0,.9);
+      radial-gradient(85% 65% at 88% -12%, rgba(255,77,23,.10), transparent 62%),
+      radial-gradient(70% 60% at 0% 110%, rgba(255,77,23,.05), transparent 60%),
+      var(--card);
+    border-color:rgba(255,77,23,.34);
+    box-shadow:0 30px 64px -40px rgba(23,20,15,.55);
   }
-  .pcard--feature .phead{ margin-top: 18px; }
+  .pcard--feature .phead{ margin-top:20px; }
   .feat-banner{
-    position: relative;
-    margin: 0 -20px 16px;
-    border-bottom: 1px solid var(--border);
-    border-radius: 11px 11px 0 0;
-    overflow: hidden;
-    line-height: 0;
-    background: #0b1310;
+    position:relative; margin:0 -24px 18px;
+    border-bottom:1px solid var(--line);
+    border-radius:13px 13px 0 0; overflow:hidden; line-height:0;
+    background:#efeae1;
   }
-  .feat-banner img{ width: 100%; height: auto; display: block; }
+  .feat-banner img{ width:100%; height:auto; display:block; }
   .feat-badge{
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    font-family: var(--font-ui);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: #101c17;
-    background: var(--accent);
-    padding: 5px 11px;
-    border-radius: 30px;
-    line-height: 1.25;
-    box-shadow: 0 8px 22px -8px rgba(232,163,61,.95);
+    position:absolute; top:14px; inset-inline-start:14px;
+    font-family:var(--mono); font-size:10.5px; font-weight:800;
+    letter-spacing:.16em; text-transform:uppercase;
+    color:#fff; background:var(--accent);
+    padding:6px 13px; border-radius:999px; line-height:1.3;
+    box-shadow:0 10px 24px -10px rgba(255,77,23,.95);
   }
-  html[dir="rtl"] .feat-badge{ left: auto; right: 12px; }
-  .feat-stat{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: -4px 0 16px;
+  html[lang="ar"] .feat-badge{ letter-spacing:0; text-transform:none; font-family:var(--sans); font-size:13px; }
+  .feat-flow{ display:flex; flex-wrap:wrap; gap:8px; margin:-2px 0 18px; }
+  .feat-flow span{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent);
+    border:1px dashed rgba(255,77,23,.45); background:rgba(255,77,23,.06);
+    border-radius:999px; padding:4px 12px;
   }
-  .feat-stat span{
-    font-family: var(--font-ui);
-    font-size: 11px;
-    color: var(--accent);
-    border: 1px dashed rgba(232,163,61,.42);
-    background: rgba(232,163,61,.07);
-    border-radius: 20px;
-    padding: 3px 11px;
-  }
-  .shots--float button{
-    background: transparent;
-    border-color: transparent;
-    overflow: visible;
-  }
-  .shots--float img{
-    object-fit: contain;
-    filter: drop-shadow(0 16px 24px rgba(0,0,0,.55));
-    transition: filter .2s;
-  }
-  .shots--float button:hover{
-    border-color: rgba(232,163,61,.45);
-    transform: translateY(-5px);
-  }
-  .shots--float button:hover img{ filter: drop-shadow(0 24px 32px rgba(0,0,0,.68)); }
+  html[lang="ar"] .feat-flow span{ font-family:var(--sans); font-size:13px; }
+  .shots--float button{ background:transparent; border-color:transparent; overflow:visible; }
+  .shots--float img{ object-fit:contain; filter:drop-shadow(0 16px 26px rgba(23,20,15,.28)); transition:filter .2s ease; }
+  .shots--float button:hover{ border-color:rgba(255,77,23,.45); }
+  .shots--float button:hover img{ filter:drop-shadow(0 24px 34px rgba(23,20,15,.38)); }
 
-  .grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 14px;
-    margin-top: 10px;
-  }
-  .grid .pcard{ margin-bottom: 0; }
-  .grid .pname{ font-size: 15.5px; }
-  .grid .pdesc{ font-size: 13.5px; }
+  /* grid of smaller cards */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:18px; }
+  .grid .pcard{ margin-bottom:0; padding:22px; }
+  .grid .pname{ font-size:16.5px; }
+  .grid .pdesc{ font-size:14.5px; }
 
-  .foot{
-    margin-top: 30px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-family: var(--font-ui);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .foot a{ color: var(--accent); text-decoration: none; }
-  .foot a:hover{ text-decoration: underline; }
-
+  /* ---------- lightbox ---------- */
   .lb{
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(6,11,9,.94);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 22px;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    position:fixed; inset:0; z-index:80;
+    background:rgba(23,20,15,.96);
+    display:none; align-items:center; justify-content:center; padding:22px;
   }
-  .lb.is-open{ display: flex; }
+  .lb.is-open{ display:flex; }
   .lb img{
-    max-width: min(94vw, 460px);
-    max-height: 88vh;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 30px 70px -25px rgba(0,0,0,.85);
+    max-width:min(92vw,460px); max-height:86vh;
+    border-radius:14px; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
   }
   .lb button{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 18px;
-    line-height: 1;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    position: absolute;
-    transition: color .15s, border-color .15s;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3);
+    color:#fff; font-size:18px; line-height:1;
+    width:42px; height:42px; border-radius:50%; cursor:pointer; position:absolute;
+    transition:background .15s ease, border-color .15s ease;
   }
-  .lb button:hover{ color: var(--accent); border-color: var(--accent); }
-  .lb .lb-close{ top: 16px; right: 16px; }
-  html[dir="rtl"] .lb .lb-close{ right: auto; left: 16px; }
-  .lb .lb-prev{ left: 14px; top: 50%; transform: translateY(-50%); }
-  .lb .lb-next{ right: 14px; top: 50%; transform: translateY(-50%); }
-  html[dir="rtl"] .lb .lb-prev{ left: auto; right: 14px; }
-  html[dir="rtl"] .lb .lb-next{ right: auto; left: 14px; }
+  .lb button:hover{ background:var(--accent); border-color:var(--accent); }
+  .lb .lb-close{ top:16px; inset-inline-end:16px; }
+  .lb .lb-prev{ inset-inline-start:14px; top:50%; transform:translateY(-50%); }
+  .lb .lb-next{ inset-inline-end:14px; top:50%; transform:translateY(-50%); }
   .lb .lb-count{
-    position: absolute;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--font-ui);
-    font-size: 12px;
-    color: var(--text-muted);
+    position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:12.5px; color:rgba(255,255,255,.7);
   }
 
+  /* ---------- foot ---------- */
+  .foot{
+    margin-top:clamp(50px,7vw,88px);
+    padding-top:24px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:13px; color:var(--muted);
+  }
+  html[lang="ar"] .foot{ font-family:var(--sans); font-size:14px; }
+  .foot a{ color:var(--accent); text-decoration:none; font-weight:700; }
+  .foot a:hover{ text-decoration:underline; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    .pcard{ padding:20px; }
+    .feat-banner{ margin:0 -20px 16px; }
+    .grid{ grid-template-columns:1fr; }
+  }
   @media (max-width: 560px){
-    .wrap{ padding-top: 20px; }
-    .pcard{ padding: 16px; }
-    .shots{ grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .pdesc{ font-size: 14px; }
-    .feat-banner{ margin: 0 -16px 14px; }
-    .pcard--feature .phead{ margin-top: 15px; }
-    .feat-badge{ top: 9px; left: 9px; font-size: 9px; padding: 4px 9px; }
-    html[dir="rtl"] .feat-badge{ left: auto; right: 9px; }
+    .head{ padding-top:30px; }
+    .pcard{ padding:16px; }
+    .feat-banner{ margin:0 -16px 14px; }
+    .pcard--feature .phead{ margin-top:15px; }
+    .feat-badge{ top:9px; inset-inline-start:9px; font-size:9.5px; padding:5px 10px; }
+    .shots{ grid-template-columns:repeat(2,1fr); gap:10px; }
+    .pdesc{ font-size:14.5px; }
+    .brand span{ font-size:15px; }
+    .bar-actions .btn--sm{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition-duration:.01ms !important; }
   }
 </style>
 </head>
 <body>
 
-<header class="pbar">
-  <a class="home" href="/">
-    <img src="https://shehab-medhat.site/shehab-logo.png" alt="Shehab Medhat" width="22" height="22">
-    <span>sm@shehab-medhat.site</span>
-  </a>
-  <span class="pbar-right">
-    <button type="button" class="lang-btn" data-lang="en">EN</button>
-    <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-  </span>
+<header class="bar">
+  <div class="container bar-in">
+    <a class="brand" href="/">
+      <img src="https://shehab-medhat.site/shehab-logo.png" alt="" width="30" height="30">
+      <span data-i18n="brand">شهاب مدحت</span>
+    </a>
+    <span class="bar-actions">
+      <button type="button" class="lang-btn" id="langBtn">EN</button>
+      <a class="btn btn--dark btn--sm" href="/" data-i18n="backHome">الرئيسية</a>
+    </span>
+  </div>
 </header>
 
-<div class="wrap">
-  <p class="comment"><span class="pr">$</span><span data-i18n="comment">ls projects/</span></p>
-  <h1 data-i18n="heading">projects</h1>
-  <p class="lede" data-i18n="lede">things I've built — shipped apps, tools and client work.</p>
+<div class="container head">
+  <p class="label"><span data-i18n="label">التطبيقات</span></p>
+  <h1 data-i18n="pageTitle">حاجات بنيتها واتنشرت</h1>
+  <p class="lede" data-i18n="lede">كل تطبيق جوه الصفحة دي مبني بـ Flutter — من الواجهة لحد API والقاعدة البيانات والنشر.</p>
 
   <div id="apps"></div>
 
-  <p class="shots-label" data-i18n="more">more projects</p>
+  <p class="sec-label" data-i18n="more">مشاريع تانية</p>
   <div class="grid" id="grid"></div>
 
   <div class="foot">
-    <span>sm@shehab-medhat.site:~$ <span style="opacity:.6">_</span></span>
-    <span><a href="/" data-i18n="back">← back to home</a></span>
+    <span>sm@shehab-medhat.site</span>
+    <span><a href="/" data-i18n="back">→ رجوع للرئيسية</a></span>
   </div>
 </div>
 
@@ -402,189 +318,227 @@
 </div>
 
 <script>
-  "use strict";
+"use strict";
 
-  // To add a new app: drop screenshots into assets/shots/<folder>/shot-0N.jpg
-  // and push one object below (shots + en/ar copy). It renders automatically.
-  const APPS = [
-    {
-      banner: "assets/shots/restaurant/hero.jpg",
-      float: true,
-      ratio: "422 / 864",
-      w: 422,
-      h: 864,
-      flow: { en: ["menu", "cart", "orders", "delivery"], ar: ["منيو", "سلة", "طلبات", "توصيل"] },
-      shots: [1,2,3,4,5,6,7,8].map(n => "assets/shots/restaurant/shot-0" + n + ".png"),
-      en: { name: "restaurant-app", tag: "food · ordering", desc: "A full restaurant ordering app — browse the menu, build a cart, place the order and follow it to delivery. Designed and built end to end in Flutter.", tech: ["Flutter", "Dart"] },
-      ar: { name: "restaurant-app", tag: "مطاعم · طلبات", desc: "تطبيق مطعم كامل — تصفّح المنيو، كوّن السلة، اطلب وتابع الطلب لحد ما يوصلك. تصميم وتنفيذ من أوله لآخره بـ Flutter.", tech: ["Flutter", "Dart"] }
-    },
-    {
-      shots: [1,2,3,4,5,6,7].map(n => "assets/shots/todo-app/shot-0" + n + ".jpg"),
-      en: { name: "to-do-list", tag: "productivity · personal", desc: "A daily organizer that keeps your tasks, prayer times and focus time in one place — built to fight brain rot and keep the day on track.", tech: ["Flutter", "Dart", "Local storage"] },
-      ar: { name: "to-do-list", tag: "إنتاجية · شخصي", desc: "منظّم يومي بيرتب المهام ومواقيت الصلاة ووقت التركيز في مكان واحد — اتعمل عشان يعالج تعفن الدماغ ويخلي يومك مظبوط.", tech: ["Flutter", "Dart", "تخزين محلي"] }
-    },
-    {
-      shots: [1,2,3,4].map(n => "assets/shots/gym-app/shot-0" + n + ".jpg"),
-      en: { name: "gym-app", tag: "fitness · health", desc: "Workouts, plans and progress tracking — the gym side of your day in one app.", tech: ["Flutter", "Dart"] },
-      ar: { name: "gym-app", tag: "لياقة · صحة", desc: "تمارين وخطط ومتابعة تقدّم — كل حاجة في نادي الجيم في تطبيق واحد.", tech: ["Flutter", "Dart"] }
-    },
-    {
-      shots: [1,2,3,4].map(n => "assets/shots/shipping/shot-0" + n + ".jpg"),
-      en: { name: "shipping-app", tag: "logistics", desc: "Orders, rates and delivery tracking — shipping handled in one place.", tech: ["Flutter", "Dart"] },
-      ar: { name: "shipping-app", tag: "شحن ولوجستيات", desc: "طلبات وأسعار وتتبّع للشحنات — الشحن كله مظبوط في مكان واحد.", tech: ["Flutter", "Dart"] }
-    },
-    {
-      shots: [1,2].map(n => "assets/shots/payment/shot-0" + n + ".jpg"),
-      en: { name: "payment-app", tag: "fintech · payments", desc: "Send, receive and track transactions without the friction.", tech: ["Flutter", "Dart"] },
-      ar: { name: "payment-app", tag: "مدفوعات", desc: "ابعت واستقبل وتتبّع المعاملات من غير أي تعقيد.", tech: ["Flutter", "Dart"] }
-    }
-  ];
-
-  const WORK = {
-    en: [
-      { name: "codeq", tag: "EdTech · Community", desc: "Programming education with a community layer — courses, challenges and discussion in one product, built from the ground up.", tech: ["Flutter", "Dart", "REST API", "MongoDB"] },
-      { name: "tagit", tag: "ERP", desc: "An ERP that runs a business day-to-day — inventory, sales and internal workflows managed in one place.", tech: ["Flutter", "TypeScript", "MongoDB"] },
-      { name: "portfolio-builds", tag: "Various", desc: "Landing pages, dashboards and client sites — smaller scope, same attention to detail.", tech: ["Flutter", "JavaScript"] }
-    ],
-    ar: [
-      { name: "codeq", tag: "تعليم · مجتمع", desc: "تعليم برمجة مع طبقة مجتمع — كورسات وتحديات ونقاش في منتج واحد، مبني من الصفر.", tech: ["Flutter", "Dart", "REST API", "MongoDB"] },
-      { name: "tagit", tag: "ERP", desc: "نظام ERP بيشغّل الشغل اليومي لأي بيزنس — مخزون ومبيعات وسير عمل داخلي في مكان واحد.", tech: ["Flutter", "TypeScript", "MongoDB"] },
-      { name: "portfolio-builds", tag: "متفرق", desc: "صفحات لانداينج وداشبوردات ومواقع كلاينت — نطاق أصغر، لكن نفس الشغلة والاهتمام.", tech: ["Flutter", "JavaScript"] }
-    ]
-  };
-
-  const I18N = {
-    en: {
-      title: "Projects — Shehab Medhat",
-      desc: "Apps and projects built by Shehab Medhat (shijz) — Flutter developer and content creator.",
-      comment: "ls projects/",
-      heading: "projects",
-      lede: "things I've built — shipped apps, tools and client work.",
-      shots: "screenshots",
-      more: "more projects",
-      featured: "featured",
-      back: "← back to home"
-    },
-    ar: {
-      title: "المشاريع — شهاب مدحت",
-      desc: "تطبيقات ومشاريع بناها شهاب مدحت (shijz) — مطوّر فلاتر وصانع محتوى.",
-      comment: "ls projects/",
-      heading: "المشاريع",
-      lede: "حاجات بنيتها — تطبيقات منشورة وأدوات وشغل كلاينت.",
-      shots: "سكرينشوتات",
-      more: "مشاريع تانية",
-      featured: "مشروع مميّز",
-      back: "→ رجوع للرئيسية"
-    }
-  };
-
-  const appsEl = document.getElementById("apps");
-  const gridEl = document.getElementById("grid");
-
-  function shotsFor(app, lang, appIndex){
-    const w = app.w || 720, h = app.h || 1600;
-    const ratio = app.ratio ? ' style="aspect-ratio:' + app.ratio + '"' : "";
-    return app.shots.map((src, i) =>
-      '<button type="button"' + ratio + ' data-app="' + appIndex + '" data-i="' + i + '" aria-label="' + app[lang].name + ' screenshot ' + (i + 1) + '">' +
-        '<img src="' + src + '" alt="' + app[lang].name + ' screenshot ' + (i + 1) + '" loading="lazy" width="' + w + '" height="' + h + '">' +
-      '</button>'
-    ).join("");
+/* To add an app: drop screenshots into assets/shots/<folder>/shot-0N.ext
+   and push one object below (shots + ar/en copy). It renders automatically. */
+const APPS = [
+  {
+    banner: "assets/shots/restaurant/hero.jpg",
+    float: true,
+    ratio: "422 / 864",
+    w: 422, h: 864,
+    flow: { en: ["menu", "cart", "orders", "delivery"], ar: ["منيو", "سلة", "طلبات", "توصيل"] },
+    shots: [1,2,3,4,5,6,7,8].map(n => "assets/shots/restaurant/shot-0" + n + ".png"),
+    ar: { name: "restaurant-app", tag: "مطاعم · طلبات",
+          desc: "تطبيق مطعم كامل — تصفّح المنيو، كوّن السلة، اطلب وتابع الطلب لحد ما يوصلك. تصميم وتنفيذ من أوله لآخره بـ Flutter.",
+          tech: ["Flutter", "Dart"] },
+    en: { name: "restaurant-app", tag: "Food · Ordering",
+          desc: "A full restaurant ordering app — browse the menu, build a cart, place the order and follow it to delivery. Designed and built end to end in Flutter.",
+          tech: ["Flutter", "Dart"] }
+  },
+  {
+    shots: [1,2,3,4,5,6,7].map(n => "assets/shots/todo-app/shot-0" + n + ".jpg"),
+    ar: { name: "to-do-list", tag: "إنتاجية · شخصي",
+          desc: "منظّم يومي بيرتب المهام ومواقيت الصلاة ووقت التركيز في مكان واحد — اتعمل عشان يعالج تعفن الدماغ ويخلي يومك مظبوط.",
+          tech: ["Flutter", "Dart", "تخزين محلي"] },
+    en: { name: "to-do-list", tag: "Productivity · Personal",
+          desc: "A daily organizer that keeps your tasks, prayer times and focus time in one place — built to fight brain rot and keep the day on track.",
+          tech: ["Flutter", "Dart", "Local storage"] }
+  },
+  {
+    shots: [1,2,3,4].map(n => "assets/shots/gym-app/shot-0" + n + ".jpg"),
+    ar: { name: "gym-app", tag: "لياقة · صحة",
+          desc: "تمارين وخطط ومتابعة تقدّم — كل حاجة في نادي الجيم في تطبيق واحد.",
+          tech: ["Flutter", "Dart"] },
+    en: { name: "gym-app", tag: "Fitness · Health",
+          desc: "Workouts, plans and progress tracking — the gym side of your day in one app.",
+          tech: ["Flutter", "Dart"] }
+  },
+  {
+    shots: [1,2,3,4].map(n => "assets/shots/shipping/shot-0" + n + ".jpg"),
+    ar: { name: "shipping-app", tag: "شحن ولوجستيات",
+          desc: "طلبات وأسعار وتتبّع للشحنات — الشحن كله مظبوط في مكان واحد.",
+          tech: ["Flutter", "Dart"] },
+    en: { name: "shipping-app", tag: "Logistics",
+          desc: "Orders, rates and delivery tracking — shipping handled in one place.",
+          tech: ["Flutter", "Dart"] }
+  },
+  {
+    shots: [1,2].map(n => "assets/shots/payment/shot-0" + n + ".jpg"),
+    ar: { name: "payment-app", tag: "مدفوعات",
+          desc: "ابعت واستقبل وتتبّع المعاملات من غير أي تعقيد.",
+          tech: ["Flutter", "Dart"] },
+    en: { name: "payment-app", tag: "Payments",
+          desc: "Send, receive and track transactions without the friction.",
+          tech: ["Flutter", "Dart"] }
   }
+];
 
-  function render(lang){
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
-    const t = I18N[lang];
-    document.title = t.title;
-    document.getElementById("metaDesc").setAttribute("content", t.desc);
-    try{ localStorage.setItem("shehab_lang", lang); }catch(e){}
-    document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("is-on", b.dataset.lang === lang));
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const k = el.dataset.i18n;
-      if(t[k] !== undefined && typeof t[k] === "string") el.textContent = t[k];
-    });
+const WORK = {
+  ar: [
+    { name: "codeq", tag: "تعليم · مجتمع",
+      desc: "تعليم برمجة مع طبقة مجتمع — كورسات وتحديات ونقاش في منتج واحد، مبني من الصفر.",
+      tech: ["Flutter", "Dart", "REST API", "MongoDB"] },
+    { name: "tagit", tag: "ERP",
+      desc: "نظام ERP بيشغّل الشغل اليومي لأي بيزنس — مخزون ومبيعات وسير عمل داخلي في مكان واحد.",
+      tech: ["Flutter", "TypeScript", "MongoDB"] },
+    { name: "portfolio-builds", tag: "متفرق",
+      desc: "صفحات لانداينج وداشبوردات ومواقع كلاينت — نطاق أصغر، لكن نفس الشغلة والاهتمام.",
+      tech: ["Flutter", "JavaScript"] }
+  ],
+  en: [
+    { name: "codeq", tag: "EdTech · Community",
+      desc: "Programming education with a community layer — courses, challenges and discussion in one product, built from the ground up.",
+      tech: ["Flutter", "Dart", "REST API", "MongoDB"] },
+    { name: "tagit", tag: "ERP",
+      desc: "An ERP that runs a business day-to-day — inventory, sales and internal workflows managed in one place.",
+      tech: ["Flutter", "TypeScript", "MongoDB"] },
+    { name: "portfolio-builds", tag: "Various",
+      desc: "Landing pages, dashboards and client sites — smaller scope, same attention to detail.",
+      tech: ["Flutter", "JavaScript"] }
+  ]
+};
 
-    appsEl.innerHTML = APPS.map((app, ai) => {
-      const c = app[lang];
-      const banner = app.banner
-        ? '<div class="feat-banner">' +
-            '<img src="' + app.banner + '" alt="' + c.name + ' showcase" width="1585" height="970">' +
-            '<span class="feat-badge">' + t.featured + '</span>' +
-          '</div>'
-        : "";
-      const flow = app.flow
-        ? '<div class="feat-stat">' + app.flow[lang].map(x => '<span>' + x + '</span>').join("") + '</div>'
-        : "";
-      const shotsCls = app.float ? "shots shots--float" : "shots";
-      return '<article class="pcard' + (app.banner ? " pcard--feature" : "") + '">' +
-        banner +
-        '<div class="phead"><span class="pname">' + c.name + '</span><span class="ptag">' + c.tag + '</span></div>' +
-        '<p class="pdesc">' + c.desc + '</p>' +
-        '<div class="ptech">' + c.tech.map(x => '<span class="tech">' + x + '</span>').join("") + '</div>' +
-        flow +
-        '<p class="shots-label">' + t.shots + '</p>' +
-        '<div class="' + shotsCls + '" data-shots="' + ai + '">' + shotsFor(app, lang, ai) + '</div>' +
-      '</article>';
-    }).join("");
-
-    gridEl.innerHTML = WORK[lang].map(p =>
-      '<article class="pcard">' +
-        '<div class="phead"><span class="pname">' + p.name + '</span><span class="ptag">' + p.tag + '</span></div>' +
-        '<p class="pdesc">' + p.desc + '</p>' +
-        '<div class="ptech">' + p.tech.map(x => '<span class="tech">' + x + '</span>').join("") + '</div>' +
-      '</article>'
-    ).join("");
-
-    appsEl.querySelectorAll(".shots button").forEach(b => {
-      b.addEventListener("click", () => openLb(Number(b.dataset.app), Number(b.dataset.i)));
-    });
+const I18N = {
+  ar: {
+    title: "التطبيقات — شهاب مدحت",
+    desc: "تطبيقات ومشاريع بناها شهاب مدحت — مطوّر Flutter و marketing manager و media buyer.",
+    brand: "شهاب مدحت",
+    label: "التطبيقات",
+    pageTitle: "حاجات بنيتها واتنشرت",
+    lede: "كل تطبيق جوه الصفحة دي مبني بـ Flutter — من الواجهة لحد API والقاعدة البيانات والنشر.",
+    shots: "سكرينشوتات",
+    featured: "مشروع مميّز",
+    more: "مشاريع تانية",
+    backHome: "الرئيسية",
+    back: "→ رجوع للرئيسية"
+  },
+  en: {
+    title: "Projects — Shehab Medhat",
+    desc: "Apps and projects built by Shehab Medhat — Flutter developer, marketing manager and media buyer.",
+    brand: "Shehab Medhat",
+    label: "Apps",
+    pageTitle: "Things I built and shipped",
+    lede: "Every app on this page is built with Flutter — UI through API, database and store release.",
+    shots: "Screenshots",
+    featured: "Featured",
+    more: "More projects",
+    backHome: "Home",
+    back: "← Back to home"
   }
+};
 
-  document.querySelectorAll(".lang-btn").forEach(b => {
-    b.addEventListener("click", () => render(b.dataset.lang));
+let lang = "ar";
+try{ const s = localStorage.getItem("shehab_lang"); if(s === "en" || s === "ar") lang = s; }catch(e){}
+
+const $ = id => document.getElementById(id);
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+const appsEl = $("apps");
+const gridEl = $("grid");
+
+function shotsFor(app, lang, appIndex){
+  const w = app.w || 720, h = app.h || 1600;
+  const ratio = app.ratio ? ' style="aspect-ratio:' + app.ratio + '"' : "";
+  return app.shots.map((src, i) =>
+    '<button type="button"' + ratio + ' data-app="' + appIndex + '" data-i="' + i + '" aria-label="' + esc(app[lang].name) + ' screenshot ' + (i + 1) + '">' +
+      '<img src="' + esc(src) + '" alt="' + esc(app[lang].name) + ' screenshot ' + (i + 1) + '" loading="lazy" width="' + w + '" height="' + h + '">' +
+    '</button>'
+  ).join("");
+}
+
+function render(l){
+  lang = l;
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  document.title = t.title;
+  const md = $("metaDesc"); if(md) md.setAttribute("content", t.desc);
+  try{ localStorage.setItem("shehab_lang", lang); }catch(e){}
+  $("langBtn").textContent = (lang === "ar") ? "EN" : "عربي";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if(typeof t[k] === "string") el.textContent = t[k];
   });
 
-  // ----- lightbox -----
-  const lb = document.getElementById("lb");
-  const lbImg = document.getElementById("lbImg");
-  const lbCount = document.getElementById("lbCount");
-  let cur = { app: 0, i: 0 };
+  appsEl.innerHTML = APPS.map((app, ai) => {
+    const c = app[lang];
+    const banner = app.banner
+      ? '<div class="feat-banner">' +
+          '<img src="' + esc(app.banner) + '" alt="' + esc(c.name) + '" width="1585" height="970">' +
+          '<span class="feat-badge">' + esc(t.featured) + '</span>' +
+        '</div>'
+      : "";
+    const flow = app.flow
+      ? '<div class="feat-flow">' + app.flow[lang].map(x => '<span>' + esc(x) + '</span>').join("") + '</div>'
+      : "";
+    const shotsCls = app.float ? "shots shots--float" : "shots";
+    return '<article class="pcard' + (app.banner ? " pcard--feature" : "") + '">' +
+      banner +
+      '<div class="phead"><span class="pname">' + esc(c.name) + '</span><span class="ptag">' + esc(c.tag) + '</span></div>' +
+      '<p class="pdesc">' + esc(c.desc) + '</p>' +
+      '<div class="ptech">' + c.tech.map(x => '<span class="tech">' + esc(x) + '</span>').join("") + '</div>' +
+      flow +
+      '<p class="shots-label">' + esc(t.shots) + '</p>' +
+      '<div class="' + shotsCls + '" data-shots="' + ai + '">' + shotsFor(app, lang, ai) + '</div>' +
+    '</article>';
+  }).join("");
 
-  function paintLb(){
-    const app = APPS[cur.app];
-    lbImg.src = app.shots[cur.i];
-    lbImg.alt = app.en.name + " screenshot " + (cur.i + 1);
-    lbCount.textContent = (cur.i + 1) + " / " + app.shots.length;
-  }
-  function openLb(appIndex, shotIndex){
-    cur = { app: appIndex, i: shotIndex };
-    paintLb();
-    lb.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-  }
-  function closeLb(){
-    lb.classList.remove("is-open");
-    document.body.style.overflow = "";
-  }
-  function step(n){
-    const len = APPS[cur.app].shots.length;
-    cur.i = (cur.i + n + len) % len;
-    paintLb();
-  }
-  document.getElementById("lbClose").addEventListener("click", closeLb);
-  document.getElementById("lbPrev").addEventListener("click", () => step(-1));
-  document.getElementById("lbNext").addEventListener("click", () => step(1));
-  lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
-  document.addEventListener("keydown", e => {
-    if(!lb.classList.contains("is-open")) return;
-    if(e.key === "Escape") closeLb();
-    else if(e.key === "ArrowRight") step(document.documentElement.dir === "rtl" ? -1 : 1);
-    else if(e.key === "ArrowLeft") step(document.documentElement.dir === "rtl" ? 1 : -1);
+  gridEl.innerHTML = WORK[lang].map(p =>
+    '<article class="pcard">' +
+      '<div class="phead"><span class="pname">' + esc(p.name) + '</span><span class="ptag">' + esc(p.tag) + '</span></div>' +
+      '<p class="pdesc">' + esc(p.desc) + '</p>' +
+      '<div class="ptech">' + p.tech.map(x => '<span class="tech">' + esc(x) + '</span>').join("") + '</div>' +
+    '</article>'
+  ).join("");
+
+  appsEl.querySelectorAll(".shots button").forEach(b => {
+    b.addEventListener("click", () => openLb(Number(b.dataset.app), Number(b.dataset.i)));
   });
+}
 
-  let saved = "en";
-  try{ saved = localStorage.getItem("shehab_lang") || "en"; }catch(e){}
-  render(saved === "ar" ? "ar" : "en");
+$("langBtn").addEventListener("click", () => render(lang === "ar" ? "en" : "ar"));
+
+/* ---------- lightbox ---------- */
+const lb = $("lb"), lbImg = $("lbImg"), lbCount = $("lbCount");
+let cur = { app: 0, i: 0 };
+
+function paintLb(){
+  const app = APPS[cur.app];
+  lbImg.src = app.shots[cur.i];
+  lbImg.alt = app.en.name + " screenshot " + (cur.i + 1);
+  lbCount.textContent = (cur.i + 1) + " / " + app.shots.length;
+}
+function openLb(appIndex, shotIndex){
+  cur = { app: appIndex, i: shotIndex };
+  paintLb();
+  lb.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+function closeLb(){
+  lb.classList.remove("is-open");
+  document.body.style.overflow = "";
+}
+function step(n){
+  const len = APPS[cur.app].shots.length;
+  cur.i = (cur.i + n + len) % len;
+  paintLb();
+}
+$("lbClose").addEventListener("click", closeLb);
+$("lbPrev").addEventListener("click", () => step(-1));
+$("lbNext").addEventListener("click", () => step(1));
+lb.addEventListener("click", e => { if(e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if(!lb.classList.contains("is-open")) return;
+  if(e.key === "Escape") closeLb();
+  else if(e.key === "ArrowRight") step(document.documentElement.dir === "rtl" ? -1 : 1);
+  else if(e.key === "ArrowLeft") step(document.documentElement.dir === "rtl" ? 1 : -1);
+});
+
+render(lang);
 </script>
 </body>
 </html>
