@@ -143,6 +143,20 @@
 
   /* ---------- hero ---------- */
   .hero{ padding-top: clamp(46px, 8vw, 100px); }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.35fr .65fr;
+    gap: clamp(26px, 4vw, 56px); align-items:end;
+  }
+  .hero-photo{ position:relative; justify-self:center; width:100%; max-width:360px; }
+  .hero-photo img{
+    width:100%; height:auto; display:block;
+    filter: drop-shadow(0 34px 46px rgba(23,20,15,.3));
+  }
+  .hero-photo::after{
+    content:""; position:absolute; inset-inline:8%; bottom:-6px; height:36%;
+    background:radial-gradient(ellipse at 50% 100%, rgba(23,20,15,.22), transparent 70%);
+    z-index:-1; pointer-events:none;
+  }
   .label{
     font-family:var(--mono);
     font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
@@ -214,41 +228,81 @@
   }
 
   /* ---------- results ---------- */
-  .res{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .res{ display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:22px; }
   .res-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:28px 24px; position:relative; overflow:hidden;
-    transition: transform .25s ease, border-color .25s ease;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:clamp(26px,3.5vw,40px); position:relative; overflow:hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    display:flex; flex-direction:column;
   }
-  .res-card:hover{ transform:translateY(-5px); border-color:var(--line-2); }
+  .res-card:hover{ transform:translateY(-6px); border-color:rgba(255,77,23,.45); box-shadow:0 34px 60px -44px rgba(23,20,15,.6); }
   .res-card::before{
-    content:""; position:absolute; top:0; inset-inline:0; height:3px;
+    content:""; position:absolute; top:0; inset-inline:0; height:4px;
     background:linear-gradient(90deg, var(--accent), rgba(255,77,23,.15));
   }
   .res-sector{
-    font-family:var(--mono); font-size:11.5px; color:var(--muted);
-    letter-spacing:.1em; text-transform:uppercase; margin-bottom:14px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px;
+    display:inline-flex; align-items:center; gap:9px;
   }
-  html[lang="ar"] .res-sector{ letter-spacing:0; text-transform:none; font-family:var(--sans); font-size:13px; }
-  .res-card b{
-    display:block; font-size:clamp(34px,4.5vw,50px); font-weight:800;
-    letter-spacing:-.04em; line-height:1; color:var(--accent);
-    font-variant-numeric:tabular-nums; margin-bottom:10px;
+  .res-sector::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none; }
+  html[lang="ar"] .res-sector{ letter-spacing:0; text-transform:none; font-family:var(--sans); font-size:13.5px; }
+  .res-num{ display:flex; align-items:baseline; gap:13px; flex-wrap:wrap; margin-bottom:14px; }
+  .res-num b{
+    font-size:clamp(54px,7vw,86px); font-weight:800;
+    letter-spacing:-.045em; line-height:.95; color:var(--accent);
+    font-variant-numeric:tabular-nums;
   }
-  html[lang="ar"] .res-card b{ letter-spacing:0; }
-  .res-card span{ color:var(--ink-2); font-size:15px; line-height:1.6; display:block; }
-  .res-note{ margin-top:18px; font-size:13px; color:var(--muted); }
+  html[lang="ar"] .res-num b{ letter-spacing:0; }
+  .res-num i{
+    font-style:normal; font-family:var(--mono); font-size:12px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+    border:1px solid var(--line-2); border-radius:999px; padding:5px 11px;
+  }
+  html[lang="ar"] .res-num i{ letter-spacing:0; text-transform:none; font-family:var(--sans); font-size:13px; }
+  .res-card h3{
+    margin:0 0 10px; font-size:clamp(19px,2.1vw,23px); font-weight:800;
+    letter-spacing:-.015em; line-height:1.3; color:var(--ink);
+  }
+  html[lang="ar"] .res-card h3{ letter-spacing:0; line-height:1.5; }
+  .res-desc{ color:var(--ink-2); font-size:15.5px; line-height:1.75; margin:0 0 20px; }
+  html[lang="ar"] .res-desc{ line-height:1.95; }
+  .res-points{
+    list-style:none; margin:auto 0 0; padding:20px 0 0;
+    border-top:1px dashed var(--line-2); display:grid; gap:11px;
+  }
+  .res-points li{
+    display:flex; align-items:flex-start; gap:11px;
+    font-size:14.5px; color:var(--muted); line-height:1.6;
+  }
+  .res-points li::before{
+    content:""; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); flex:none; margin-top:8px;
+  }
+  .res-note{ margin-top:22px; font-size:13px; color:var(--muted); }
 
   /* ---------- clients ---------- */
-  .clients{ display:flex; flex-wrap:wrap; gap:10px; }
+  .clients{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
   .client{
-    background:var(--card); border:1px solid var(--line); border-radius:999px;
-    padding:11px 20px; font-weight:700; font-size:15px; color:var(--ink-2);
-    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+    position:relative; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); overflow:hidden;
+    min-height:132px; padding:38px 22px 26px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-weight:800; font-size:clamp(25px,2.7vw,35px);
+    letter-spacing:-.025em; line-height:1.15; color:var(--ink);
+    transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
   }
-  .client:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-3px); }
-  html[lang="ar"] .client{ font-family:var(--mono); font-size:14px; }
-  html[lang="en"] .client{ font-family:var(--mono); }
+  html[lang="ar"] .client{ letter-spacing:0; }
+  .client .idx{
+    position:absolute; top:13px; inset-inline-start:16px;
+    font-family:var(--mono); font-size:11.5px; font-weight:700;
+    letter-spacing:.12em; color:var(--muted);
+  }
+  .client:hover{
+    transform:translateY(-6px); background:var(--ink); color:#fff; border-color:var(--ink);
+    box-shadow:0 30px 54px -38px rgba(23,20,15,.7);
+  }
+  .client:hover .idx{ color:var(--accent); }
 
   /* ---------- process ---------- */
   .proc{ display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:18px; }
@@ -343,6 +397,8 @@
 
   /* ---------- responsive ---------- */
   @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-photo{ max-width:300px; order:-1; }
     .nav{
       position:absolute; inset-inline:0; top:100%;
       background:var(--bg); border-bottom:1px solid var(--line);
@@ -399,15 +455,20 @@
 
   <!-- ============ hero ============ -->
   <section class="hero">
-    <div class="container">
-      <p class="label" data-i18n="heroLabel">media buyer من 2021</p>
-      <h1 data-i18n="heroTitle">بشغّل إعلانات بتخلّي كل جنيه في مكانه</h1>
-      <p class="lede" data-i18n="heroLede">من 2021 و أنا في الميديا بايرينج — Meta و TikTok و Google و Snapchat. حملات لعلامات تجارية في التعليم والأكل والتوصيل والسوفت وير والتجارة الإلكترونية، بميزانيات يومية بتتتابع لحد ما الرقم يظبط.</p>
-      <div class="hero-cta">
-        <a class="btn btn--primary" href="#book" data-i18n="heroCta1">احجز استشارة مجانية</a>
-        <a class="btn btn--ghost" href="#results" data-i18n="heroCta2">شوف النتايج</a>
+    <div class="container hero-grid">
+      <div>
+        <p class="label" data-i18n="heroLabel">media buyer من 2021</p>
+        <h1 data-i18n="heroTitle">بشغّل إعلانات بتخلّي كل جنيه في مكانه</h1>
+        <p class="lede" data-i18n="heroLede">من 2021 و أنا في الميديا بايرينج — Meta و TikTok و Google و Snapchat. حملات لعلامات تجارية في التعليم والأكل والتوصيل والسوفت وير والتجارة الإلكترونية، بميزانيات يومية بتتتابع لحد ما الرقم يظبط.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#book" data-i18n="heroCta1">احجز استشارة مجانية</a>
+          <a class="btn btn--ghost" href="#results" data-i18n="heroCta2">شوف النتايج</a>
+        </div>
+        <p class="hero-note"><span class="dot"></span><span data-i18n="heroNote">استشارة 30 دقيقة — من غير أي التزام</span></p>
       </div>
-      <p class="hero-note"><span class="dot"></span><span data-i18n="heroNote">استشارة 30 دقيقة — من غير أي التزام</span></p>
+      <div class="hero-photo">
+        <img src="assets/shehab-photo.png" alt="Shehab Medhat" width="364" height="619" fetchpriority="high">
+      </div>
     </div>
   </section>
 
@@ -565,10 +626,58 @@ const PLATFORMS = [
 
 /* REVIEW: تجريبية — تُراجع وتُصحَّح */
 const RESULTS = [
-  { sector: { ar: "تعليم", en: "Education" },   num: "4.2x", ar: "عائد على الإنفاق الإعلاني في حملات التسجيل", en: "return on ad spend across enrolment campaigns" },
-  { sector: { ar: "توصيل ومطاعم", en: "Delivery · Food" }, num: "-32%", ar: "انخفاض في تكلفة الطلب بعد أول شهر تحسين", en: "drop in cost per order after the first optimisation month" },
-  { sector: { ar: "سوفت وير وتطبيق", en: "SaaS · App" }, num: "3x", ar: "تسجيلات بنفس الميزانية قبل وبعد إعادة الهيكلة", en: "sign-ups at the same budget, before and after restructuring" },
-  { sector: { ar: "تجارة إلكترونية", en: "E-commerce" }, num: "3.6x", ar: "متوسط عائد على الإنفاق على كتالوج كامل", en: "average return across a full catalogue" }
+  { sector: { ar: "تعليم", en: "Education" },
+    num: "4.2x",
+    tag: { ar: "عائد الإعلان", en: "ROAS" },
+    ar: {
+      t: "حملة تسجيل كورسات بعائد ثابت فوق 4x",
+      d: "حساب تعليمي كان بيصرف ومفيش تسجيلات بتيجي بسعر كويس — ريحنا الاستهداف، بنينا فانيل منفصلة لكل مرحلة من الشراء، وشغّالين على الكرياتيف كل أسبوع لحد ما الرقم استقر.",
+      pts: ["منصة Meta — فيسبوك وإنستجرام", "٤ أسابيع تحسين متواصل", "فصل الاستهداف حسب مرحلة الاهتمام"]
+    },
+    en: {
+      t: "Course enrolment campaign holding above 4x",
+      d: "An education account spending with weak sign-up costs — we rebuilt the targeting, built a separate funnel per buying stage, and refreshed creatives weekly until the number stabilised.",
+      pts: ["Meta — Facebook and Instagram", "4 weeks of continuous optimisation", "Targeting split by funnel stage"]
+    } },
+  { sector: { ar: "توصيل ومطاعم", en: "Delivery · Food" },
+    num: "-32%",
+    tag: { ar: "تكلفة الطلب", en: "Cost / order" },
+    ar: {
+      t: "خفض تكلفة الطلب ٣٢٪ في شهر",
+      d: "طلبات بتيجي بسعر عالي مقارنة بمتوسط الطلب — بنينا كمبوينات إعلانية جديدة على أطباق محددة، وشغّالين على أوقات اليوم، والنتيجة كانت تكلفة أرخص بــ ٣٢٪ بنفس الميزانية.",
+      pts: ["إعلانات على أطباق وأوقات محددة", "تبديل الكرياتيف كل ١٠ أيام", "قياس الطلب لحد باب العميل"]
+    },
+    en: {
+      t: "32% cheaper cost per order in one month",
+      d: "Orders were coming in at a high price vs. average order value — we built new ad sets around specific dishes and dayparts, and cut cost per order by 32% at the same budget.",
+      pts: ["Ads built around dishes and dayparts", "Creative refresh every 10 days", "Order cost measured to the door"]
+    } },
+  { sector: { ar: "سوفت وير وتطبيق", en: "SaaS · App" },
+    num: "3x",
+    tag: { ar: "عدد التسجيلات", en: "Sign-ups" },
+    ar: {
+      t: "تلات أضعاف التسجيلات بنفس الميزانية",
+      d: "الحساب القديم كان حملة واحدة بس — بنيناه من جديد بأكتر من مسار، وأضفنا صفحات هبوط مختلفة لكل مصدر، فعدد التسجيلات ضلّع تلات مرات من غير زيادة في الميزانية.",
+      pts: ["إعادة هيكلة الحساب بالكامل", "صفحة هبوط لكل مصدر زيارات", "تتبع التسجيلات لحد داخل المنتج"]
+    },
+    en: {
+      t: "3x the sign-ups on the same budget",
+      d: "The old account ran one campaign — we rebuilt it with multiple paths and a dedicated landing page per source, tripling sign-ups without raising the budget.",
+      pts: ["Full account restructure", "One landing page per traffic source", "Sign-ups tracked into the product"]
+    } },
+  { sector: { ar: "تجارة إلكترونية", en: "E-commerce" },
+    num: "3.6x",
+    tag: { ar: "عائد الكتالوج", en: "Catalogue ROAS" },
+    ar: {
+      t: "عائد ثابت على كتالوج كامل",
+      d: "متجّر فيه أكتر من ٦٠ منتج وميزانية موزّعة بالتساوي — ركّزنا الميزانية على أحسن ٢٠ منتج، وأضفنا حملات retargeting للناس اللي شافوا منتج من غير ما يشتروا.",
+      pts: ["تركيز الميزانية على أحسن المنتجات", "حملات retargeting للزوار", "تقرير أسبوعي بالمنتج-by-product"]
+    },
+    en: {
+      t: "Steady return across a full catalogue",
+      d: "A store with 60+ products and budget spread thin — we concentrated spend on the top 20 and added retargeting for visitors who viewed without buying.",
+      pts: ["Budget concentrated on top products", "Retargeting for window shoppers", "Weekly product-by-product report"]
+    } }
 ];
 
 const CLIENTS = ["miniuz", "Devora Academy", "Idea2App", "Twella", "Mango", "Wedda", "DuckExpress", "Tagit", "Zeda Coffee", "Evyx", "Hi Store"];
@@ -804,11 +913,20 @@ function render(){
     return '<div class="plat-item"><span class="plat-num">' + esc(p.num) + '</span><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p></div>';
   }).join("");
 
-  $("resRow").innerHTML = RESULTS.map(r =>
-    '<div class="res-card"><div class="res-sector">' + esc(r.sector[lang]) + '</div><b>' + esc(r.num) + '</b><span>' + esc(r[lang]) + '</span></div>'
-  ).join("");
+  $("resRow").innerHTML = RESULTS.map(r => {
+    const c = r[lang];
+    return '<div class="res-card">' +
+      '<div class="res-sector">' + esc(r.sector[lang]) + '</div>' +
+      '<div class="res-num"><b>' + esc(r.num) + '</b><i>' + esc(r.tag[lang]) + '</i></div>' +
+      '<h3>' + esc(c.t) + '</h3>' +
+      '<p class="res-desc">' + esc(c.d) + '</p>' +
+      '<ul class="res-points">' + c.pts.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
+    '</div>';
+  }).join("");
 
-  $("clientsRow").innerHTML = CLIENTS.map(c => '<span class="client">' + esc(c) + '</span>').join("");
+  $("clientsRow").innerHTML = CLIENTS.map((c, i) =>
+    '<div class="client"><span class="idx">' + String(i + 1).padStart(2, "0") + '</span>' + esc(c) + '</div>'
+  ).join("");
 
   $("procRow").innerHTML = PROCESS.map(p => {
     const c = p[lang];

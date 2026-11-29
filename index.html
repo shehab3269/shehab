@@ -287,6 +287,10 @@
   .about p{ margin:0 0 18px; color: var(--ink-2); font-size:17px; line-height:1.85; }
   html[lang="ar"] .about p{ line-height:2; }
   .about p:last-child{ margin-bottom:0; }
+  .about-photo{
+    width:100%; max-width:330px; height:auto; display:block;
+    margin:0 0 30px; filter: drop-shadow(0 30px 44px rgba(23,20,15,.28));
+  }
   .timeline{ border-top:1px solid var(--line); }
   .tl-item{ display:flex; gap:18px; align-items:baseline; padding:17px 0; border-bottom:1px solid var(--line); }
   .tl-year{
@@ -320,6 +324,23 @@
   .cta-meta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:10px 26px; color: rgba(246,243,237,.6); font-size:14px; }
   .cta-meta a{ color: rgba(246,243,237,.85); text-decoration:none; border-bottom:1px solid rgba(246,243,237,.28); }
   .cta-meta a:hover{ color:#fff; border-bottom-color: var(--accent); }
+
+  /* day calendar (contact band) */
+  .days{ display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:9px; max-width:640px; margin:6px 0 24px; }
+  .day{
+    background:rgba(246,243,237,.06); border:1px solid rgba(246,243,237,.16);
+    border-radius:13px; padding:12px 6px 11px; cursor:pointer; text-align:center;
+    color:#f6f3ed; font-family:inherit; line-height:1.25;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .day:hover{ background:rgba(246,243,237,.13); transform:translateY(-2px); }
+  .day small{ display:block; font-size:11.5px; color:rgba(246,243,237,.6); }
+  .day b{ display:block; font-size:21px; font-weight:800; margin-top:3px; }
+  .day em{ display:block; font-size:10.5px; font-style:normal; color:rgba(246,243,237,.55); margin-top:1px; }
+  .day.is-on{ background:var(--accent); border-color:var(--accent); }
+  .day.is-on small, .day.is-on em{ color:rgba(255,255,255,.9); }
+  .day-hint{ font-size:13.5px; color:rgba(246,243,237,.6); min-height:20px; margin:0 0 4px; }
+  .day-hint b{ color:#fff; font-weight:700; }
 
   /* ---------- footer ---------- */
   .foot{ padding-block: 34px 44px; border-top:1px solid var(--line); }
@@ -482,7 +503,10 @@
           <p data-i18n="aboutP2">من 2022 وأنا بصنّع محتوى — أكتر من 99 فيديو. ومن 2023 ببني تطبيقات Flutter — أكتر من 10 تطبيق اتنشر.</p>
           <p data-i18n="aboutP3">الشغل بيجمع الاتنين: بتعرف تقنّع الناس بالمحتوى، وبتعرف تدّي الرسالة مساحة تشتغل عليها بإعلان.</p>
         </div>
-        <div class="timeline rv" id="timeline"></div>
+        <div>
+          <img class="about-photo" src="assets/shehab-photo.png" alt="Shehab Medhat" width="364" height="619" loading="lazy">
+          <div class="timeline rv" id="timeline"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -503,13 +527,10 @@
   <section class="cta-band" id="contact">
     <div class="container">
       <span class="sec-num">05 / <span data-i18n="secContact">تواصل</span></span>
-      <h2 data-i18n="contactTitle">جاهز نبدأ؟</h2>
-      <p class="cta-lede" data-i18n="contactLede">ابعتلي على الإيميل أو الواتساب — بردّ بسرعة، ومن غير التزام.</p>
-      <div class="cta-row">
-        <a class="btn btn--primary" id="waLink" href="https://wa.me/201032696923" target="_blank" rel="noopener" data-i18n="contactWa">واتساب</a>
-        <a class="btn btn--light" id="mailLink" href="mailto:sm@shehab-medhat.site" data-i18n="contactMail">ابعت إيميل</a>
-        <button type="button" class="btn btn--outline-light" id="copyMail" data-i18n="copyMail">نسخ الإيميل</button>
-      </div>
+      <h2 data-i18n="contactTitle">اختار يوم ونتكلم</h2>
+      <p class="cta-lede" data-i18n="contactLede">اضغط على اليوم اللي يناسبك — هيفتح الواتساب برسالة جاهزة، والباقي بسيط.</p>
+      <div class="days" id="daysRow"></div>
+      <p class="day-hint" id="dayHint" data-i18n="dayHint">الأيام المتاحة لأسبوعين قدام — الجمعة إجازة.</p>
       <div class="cta-meta">
         <a href="mailto:sm@shehab-medhat.site">sm@shehab-medhat.site</a>
         <a href="https://wa.me/201032696923" target="_blank" rel="noopener">+20 103 269 6923</a>
@@ -673,10 +694,10 @@ const I18N = {
     processLede: "أربع خطوات من أول مكالمة لحد ما نقيس النتيجة.",
 
     secContact: "تواصل",
-    contactTitle: "جاهز نبدأ؟",
-    contactLede: "ابعتلي على الإيميل أو الواتساب — بردّ بسرعة، ومن غير التزام.",
-    contactWa: "واتساب", contactMail: "ابعت إيميل",
-    copyMail: "نسخ الإيميل", copied: "اتنسخ ✓",
+    contactTitle: "اختار يوم ونتكلم",
+    contactLede: "اضغط على اليوم اللي يناسبك — هيفتح الواتساب برسالة جاهزة، والباقي بسيط.",
+    dayHint: "الأيام المتاحة لأسبوعين قدام — الجمعة إجازة.",
+    dayPicked: "تمام — هيفتح الواتساب برسالة جاهزة في يوم ",
     ctaLocation: "القاهرة · عن بُعد",
 
     footer: "© 2026 شهاب مدحت — كل الحقوق محفوظة",
@@ -721,10 +742,10 @@ const I18N = {
     processLede: "Four steps, from the first call to reading the result.",
 
     secContact: "Contact",
-    contactTitle: "Ready to start?",
-    contactLede: "Email or WhatsApp — I reply fast, and there's no obligation.",
-    contactWa: "WhatsApp", contactMail: "Send an email",
-    copyMail: "Copy email", copied: "Copied ✓",
+    contactTitle: "Pick a day, let's talk",
+    contactLede: "Tap the day that suits you — WhatsApp opens with a ready message, and we take it from there.",
+    dayHint: "Available days for the next two weeks — Friday is off.",
+    dayPicked: "Done — WhatsApp opens with a message for ",
     ctaLocation: "Cairo · Remote",
 
     footer: "© 2026 Shehab Medhat — All rights reserved",
@@ -804,6 +825,7 @@ function render(){
   const ml = $("mailLink");
   if(ml) ml.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(lang === "ar" ? "مشروع جديد" : "New project");
 
+  buildDays();
   observeReveals();
 }
 
@@ -868,7 +890,7 @@ window.addEventListener("scroll", onScroll, { passive:true });
 onScroll();
 
 const copyBtn = $("copyMail");
-copyBtn.addEventListener("click", async () => {
+if(copyBtn) copyBtn.addEventListener("click", async () => {
   const original = I18N[lang].copyMail;
   let ok = false;
   try{
@@ -885,6 +907,50 @@ copyBtn.addEventListener("click", async () => {
   copyBtn.textContent = ok ? I18N[lang].copied : original;
   if(ok) setTimeout(() => { copyBtn.textContent = I18N[lang].copyMail; }, 2200);
 });
+
+/* day calendar — contact band */
+const DAY_N = {
+  ar: ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+  en: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+};
+const MON_N = {
+  ar: ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+};
+
+function buildDays(){
+  const row = $("daysRow");
+  if(!row) return;
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  let html = "";
+  for(let i = 1; i <= 14; i++){
+    const d = new Date(today.getTime() + i * 86400000);
+    if(d.getDay() === 5) continue; // Friday off
+    const key = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    html += '<button type="button" class="day" data-key="' + key + '">' +
+      '<small>' + DAY_N[lang][d.getDay()] + '</small>' +
+      '<b>' + d.getDate() + '</b>' +
+      '<em>' + MON_N[lang][d.getMonth()] + '</em>' +
+    '</button>';
+  }
+  row.innerHTML = html;
+  row.querySelectorAll(".day").forEach(b => {
+    b.addEventListener("click", () => {
+      const p = b.dataset.key.split("-");
+      const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      row.querySelectorAll(".day").forEach(x => x.classList.remove("is-on"));
+      b.classList.add("is-on");
+      const when = DAY_N[lang][d.getDay()] + " " + d.getDate() + " " + MON_N[lang][d.getMonth()];
+      const msg = (lang === "ar")
+        ? "السلام عليكم شهاب — عايز أحجز معاد معاك يوم " + when + "."
+        : "Hi Shehab — I'd like to book a slot with you on " + when + ".";
+      window.open("https://wa.me/" + CONTACT.wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      const hint = $("dayHint");
+      if(hint) hint.innerHTML = esc(I18N[lang].dayPicked) + "<b>" + esc(when) + "</b> ✓";
+    });
+  });
+}
 
 render();
 </script>
