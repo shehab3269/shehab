@@ -287,10 +287,25 @@
   .about p{ margin:0 0 18px; color: var(--ink-2); font-size:17px; line-height:1.85; }
   html[lang="ar"] .about p{ line-height:2; }
   .about p:last-child{ margin-bottom:0; }
-  .about-photo{
-    width:100%; max-width:330px; height:auto; display:block;
-    margin:0 0 30px; filter: drop-shadow(0 30px 44px rgba(23,20,15,.28));
+  .ig-card{
+    display:flex; flex-direction:column; gap:6px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:24px 24px 22px;
+    margin:0 0 30px; text-decoration:none; color:var(--ink);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
+  .ig-card:hover{
+    transform:translateY(-5px); border-color:rgba(255,77,23,.45);
+    box-shadow:0 28px 52px -38px rgba(23,20,15,.55);
+  }
+  .ig-card-num{
+    font-family:var(--mono); font-size:12px; font-weight:800;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+  }
+  .ig-card-handle{ font-size:clamp(21px,2.4vw,27px); font-weight:800; letter-spacing:-.02em; line-height:1.2; }
+  html[lang="ar"] .ig-card-handle{ letter-spacing:0; }
+  .ig-card-go{ font-size:14.5px; color:var(--muted); font-weight:600; }
+  .ig-card:hover .ig-card-go{ color:var(--accent); }
   .timeline{ border-top:1px solid var(--line); }
   .tl-item{ display:flex; gap:18px; align-items:baseline; padding:17px 0; border-bottom:1px solid var(--line); }
   .tl-year{
@@ -504,7 +519,11 @@
           <p data-i18n="aboutP3">الشغل بيجمع الاتنين: بتعرف تقنّع الناس بالمحتوى، وبتعرف تدّي الرسالة مساحة تشتغل عليها بإعلان.</p>
         </div>
         <div>
-          <img class="about-photo" src="assets/shehab-photo.png" alt="Shehab Medhat" width="364" height="619" loading="lazy">
+          <a class="ig-card rv" href="https://www.instagram.com/shehab_medhatt-" target="_blank" rel="noopener">
+            <span class="ig-card-num">Instagram</span>
+            <span class="ig-card-handle">@shehab_medhatt-</span>
+            <span class="ig-card-go" data-i18n="igGo">شوف الحساب ←</span>
+          </a>
           <div class="timeline rv" id="timeline"></div>
         </div>
       </div>
@@ -688,6 +707,7 @@ const I18N = {
     aboutP1: "اسمي شهاب مدحت. بشتغل media buying من 2021 لعلامات تجارية على Meta و TikTok و Google و Snapchat، ودلوقتي marketing manager في شركة ماركتينج.",
     aboutP2: "من 2022 وأنا بصنّع محتوى — أكتر من 99 فيديو. ومن 2023 ببني تطبيقات Flutter — أكتر من 10 تطبيق اتنشر.",
     aboutP3: "الشغل بيجمع الاتنين: بتعرف تقنّع الناس بالمحتوى، وبتعرف تدّي الرسالة مساحة تشتغل عليها بإعلان.",
+    igGo: "شوف الحساب ←",
 
     secProcess: "السيرورة",
     processTitle: "إزاي الشغل بيمشي",
@@ -736,6 +756,7 @@ const I18N = {
     aboutP1: "I'm Shehab Medhat. I've been running media buying since 2021 for brands on Meta, TikTok, Google and Snapchat, and I'm now a marketing manager at a marketing company.",
     aboutP2: "I've been making content since 2022 — 99+ videos. And building Flutter apps since 2023 — 10+ shipped.",
     aboutP3: "The two feed each other: knowing how to convince people with content, and knowing how to give that message room to work as an ad.",
+    igGo: "See the account ←",
 
     secProcess: "Process",
     processTitle: "How the work runs",
