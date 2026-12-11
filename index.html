@@ -1467,16 +1467,16 @@ function render(){
 
   const lb = $("langBtn"); if(lb) lb.textContent = t.langBtn;
 
-  // Crossed Ribbons
+  // Crossed Ribbons (4x repeat inside LTR track so infinite loop NEVER goes blank on any screen width or RTL)
   const rd = $("ribbonDark");
   if(rd){
-    const one = RIBBON_DARK.map(x => '<span>' + esc(x[lang]) + '<b class="sep">✦</b></span>').join("");
-    rd.innerHTML = one + one;
+    const one = RIBBON_DARK.map(x => '<span dir="' + (lang === "ar" ? "rtl" : "ltr") + '">' + esc(x[lang]) + '<b class="sep">✦</b></span>').join("");
+    rd.innerHTML = one + one + one + one;
   }
   const rw = $("ribbonWarm");
   if(rw){
-    const one = RIBBON_WARM.map(x => '<span>' + esc(x[lang]) + '<b class="sep">•</b></span>').join("");
-    rw.innerHTML = one + one;
+    const one = RIBBON_WARM.map(x => '<span dir="' + (lang === "ar" ? "rtl" : "ltr") + '">' + esc(x[lang]) + '<b class="sep">•</b></span>').join("");
+    rw.innerHTML = one + one + one + one;
   }
 
   // X-Ray lists
@@ -1569,12 +1569,13 @@ function render(){
     return '<div class="proc-item" data-tilt="6"><div class="proc-num">' + esc(p.num) + '</div><h3>' + esc(c.t) + '</h3><p>' + esc(c.d) + '</p></div>';
   }).join("");
 
-  // FAQ Accordion
+  // FAQ Accordion (pixel-centered geometric SVG +/× icon)
   const faqEl = $("faqRow");
   if(faqEl){
+    const plusSvg = '<span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>';
     faqEl.innerHTML = FAQ_DATA[lang].map((item, idx) =>
       '<details class="faq-item"' + (idx === 0 ? ' open' : '') + '>' +
-        '<summary>' + esc(item.q) + '</summary>' +
+        '<summary><span>' + esc(item.q) + '</span>' + plusSvg + '</summary>' +
         '<p>' + esc(item.a) + '</p>' +
       '</details>'
     ).join("");
