@@ -516,8 +516,8 @@
     .content-band{ flex-direction:column; align-items:flex-start; }
   }
 </style>
-<link rel="stylesheet" href="assets/studio.css?v=4">
-<link rel="stylesheet" href="assets/creative.css?v=4">
+<link rel="stylesheet" href="assets/studio.css?v=5">
+<link rel="stylesheet" href="assets/creative.css?v=5">
 </head>
 <body>
 
@@ -578,7 +578,7 @@
             <div class="chip-3d chip-3d--top">
               <span class="chip-3d__ico">↑</span>
               <div>
-                <b data-i18n="chipTopVal">11+ براند</b>
+                <b data-i18n="chipTopVal">14+ براند</b>
                 <small data-i18n="chipTopSub">مصر والخليج</small>
               </div>
             </div>
@@ -859,9 +859,12 @@
           <div class="stat"><b>25+</b><span>استراتيجية محتوى</span></div>
           <div class="stat"><b>10+</b><span>تطبيق منشور</span></div>
         </div>
-        <div class="brands-strip rv" id="brandsStrip">
-          <span class="brands-strip__label">براندات اشتغلت معاها:</span>
-          <span class="brand-pill">miniuz</span><span class="brand-pill">Devora Academy</span><span class="brand-pill">Idea2App</span><span class="brand-pill">Twella</span><span class="brand-pill">Mango</span><span class="brand-pill">Wedda</span><span class="brand-pill">DuckExpress</span><span class="brand-pill">Tagit</span><span class="brand-pill">Zeda Coffee</span><span class="brand-pill">Evyx</span><span class="brand-pill">Hi Store</span>
+        <div class="brands-marquee-box rv" id="brandsStrip">
+          <div class="brands-marquee-head">
+            <span>براندات اشتغلت معاها:</span>
+            <b>14+ BRANDS</b>
+          </div>
+          <div class="brands-marquee"><div class="brands-track"><span class="brand-chip">Silken Touch</span><span class="brand-chip">ZoTch</span><span class="brand-chip">Uni Store</span><span class="brand-chip">miniuz</span><span class="brand-chip">Devora Academy</span><span class="brand-chip">Idea2App</span><span class="brand-chip">Twella</span><span class="brand-chip">Mango</span><span class="brand-chip">Wedda</span><span class="brand-chip">DuckExpress</span><span class="brand-chip">Tagit</span><span class="brand-chip">Zeda Coffee</span><span class="brand-chip">Evyx</span><span class="brand-chip">Hi Store</span></div></div>
         </div>
       </div>
     </div>
@@ -1093,7 +1096,7 @@ const RIBBON_DARK = [
   { ar: "4.2x عائد إعلان ROAS", en: "4.2x Average ROAS" },
   { ar: "-32% تكلفة الطلب", en: "-32% Cost Per Order" },
   { ar: "+200 حملة إعلانية", en: "200+ Ad Campaigns" },
-  { ar: "+11 براند في مصر والخليج", en: "11+ Brands in Egypt & GCC" },
+  { ar: "+14 براند في مصر والخليج", en: "14+ Brands in Egypt & GCC" },
   { ar: "+99 فيديو محتوى", en: "99+ Content Videos" },
   { ar: "+10 تطبيقات Flutter", en: "10+ Flutter Apps" }
 ];
@@ -1144,7 +1147,7 @@ const STATS = [
   { n: 10,   suffix: "+", label: { ar: "تطبيق منشور",       en: "Apps shipped" } }
 ];
 
-const BRANDS = ["miniuz", "Devora Academy", "Idea2App", "Twella", "Mango", "Wedda", "DuckExpress", "Tagit", "Zeda Coffee", "Evyx", "Hi Store"];
+const BRANDS = ["Silken Touch", "ZoTch", "Uni Store", "miniuz", "Devora Academy", "Idea2App", "Twella", "Mango", "Wedda", "DuckExpress", "Tagit", "Zeda Coffee", "Evyx", "Hi Store"];
 
 const SERVICES = [
   {
@@ -1301,7 +1304,7 @@ const I18N = {
     heroCta2: "شوف نتايج الميديا باير",
     heroPull: "اسكرول واسحب الفرق بنفسك (قبل وبعد شهاب)",
 
-    chipTopVal: "11+ براند", chipTopSub: "مصر والخليج",
+    chipTopVal: "14+ براند", chipTopSub: "مصر والخليج",
     chipBotVal: "فيديو واستراتيجية", chipBotSub: "+10 تطبيقات Flutter",
 
     secXray: "اختبار الحساب الإعلاني",
@@ -1405,7 +1408,7 @@ const I18N = {
     heroCta2: "See media buying results",
     heroPull: "Scroll & drag the Before / After X-Ray yourself",
 
-    chipTopVal: "11+ Brands", chipTopSub: "Egypt & GCC",
+    chipTopVal: "14+ Brands", chipTopSub: "Egypt & GCC",
     chipBotVal: "Videos & Strategies", chipBotSub: "10+ Flutter apps shipped",
 
     secXray: "Ad Account X-Ray",
@@ -1558,8 +1561,15 @@ function render(){
   ).join("");
   runCounters();
 
-  $("brandsStrip").innerHTML = '<span class="brands-strip__label">' + esc(t.brandsLabel) + '</span>' +
-    BRANDS.map(b => '<span class="brand-pill">' + esc(b) + '</span>').join("");
+  const allChips = BRANDS.map(b => '<span class="brand-chip">' + esc(b) + '</span>').join("");
+  const allChipsRev = BRANDS.slice().reverse().map(b => '<span class="brand-chip">' + esc(b) + '</span>').join("");
+  $("brandsStrip").innerHTML =
+    '<div class="brands-marquee-head">' +
+      '<span>' + esc(t.brandsLabel) + '</span>' +
+      '<b>' + BRANDS.length + '+ BRANDS</b>' +
+    '</div>' +
+    '<div class="brands-marquee" aria-label="Brands row 1"><div class="brands-track">' + allChips + allChips + allChips + allChips + '</div></div>' +
+    '<div class="brands-marquee brands-marquee--rev" aria-label="Brands row 2"><div class="brands-track">' + allChipsRev + allChipsRev + allChipsRev + allChipsRev + '</div></div>';
 
   // Sticky 3D Stacking Service Cards
   $("servicesRow").innerHTML = SERVICES.map((s, idx) => {

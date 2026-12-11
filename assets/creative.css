@@ -1303,6 +1303,103 @@
   line-height: 1.9;
 }
 
+/* ---------- 12. Infinite Counter-Scrolling Brands Marquee (رايح جاي) ---------- */
+.brands-marquee-box {
+  margin-top: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 0 18px;
+  overflow: hidden;
+  position: relative;
+}
+.brands-marquee-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 22px;
+  margin-bottom: 14px;
+}
+.brands-marquee-head span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+}
+.brands-marquee-head b {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(255, 77, 23, 0.1);
+  border: 1px solid rgba(255, 77, 23, 0.25);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.brands-marquee {
+  direction: ltr;
+  overflow: hidden;
+  padding-block: 5px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.brands-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  width: max-content;
+  will-change: transform;
+  animation: brandsLeft 34s linear infinite;
+}
+.brands-marquee--rev .brands-track {
+  animation: brandsRight 38s linear infinite;
+}
+.brands-marquee-box:hover .brands-track {
+  animation-play-state: paused;
+}
+.brand-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.brand-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.brand-chip:hover {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+  transform: translateY(-2px);
+}
+@keyframes brandsLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes brandsRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brands-track {
+    animation: none !important;
+  }
+}
+
 /* ---------- 11. Editorial 3D Portrait Card (#about) & Live Avatar (#contact) ---------- */
 .portrait-card {
   position: relative;
