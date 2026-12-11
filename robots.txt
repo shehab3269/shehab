@@ -1,5 +1,27 @@
+# Robots & AI Search Crawlers Configuration — shehab-medhat.site
 User-agent: *
 Allow: /
 Disallow: /api/
 
+# Explicitly welcome AI Search & Answer Engines (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Discovery
 Sitemap: https://shehab-medhat.site/sitemap.xml
+# AI Context: https://shehab-medhat.site/llms.txt
