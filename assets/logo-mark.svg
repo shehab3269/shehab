@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#241d16"/>
+      <stop offset="100%" stop-color="#110e0a"/>
+    </linearGradient>
+    <linearGradient id="fireGrad" x1="8" y1="32" x2="33" y2="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d17"/>
+      <stop offset="100%" stop-color="#ff9f43"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#bgGrad)"/>
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="#ff6b2c" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Rising meteor / ROAS growth streak -->
+  <path d="M9 31L28.5 11.5" stroke="url(#fireGrad)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <!-- Architectural bold S monogram -->
+  <path d="M25.2 13.8C24.8 11.3 22.4 9.8 18.8 9.8C15.1 9.8 12.6 11.6 12.6 14.3C12.6 17.1 15.1 18.2 19.2 19.1C23.9 20.1 26.8 21.7 26.8 25.4C26.8 29.1 23.6 31.4 18.8 31.4C14.5 31.4 11.7 29.4 11.3 26.2" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- 4-point shooting star spark (Shehab) -->
+  <path d="M29.8 6.4L31.1 9.6L34.3 10.9L31.1 12.2L29.8 15.4L28.5 12.2L25.3 10.9L28.5 9.6L29.8 6.4Z" fill="url(#fireGrad)"/>
+</svg>
