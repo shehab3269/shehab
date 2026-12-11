@@ -1,0 +1,23 @@
+{
+  "name": "شهاب مدحت — التسويق الرقمي وإدارة الإعلانات الممولة",
+  "short_name": "شهاب مدحت",
+  "description": "Marketing Manager في Agency و Performance Media Buyer من 2021 — إدارة حملات Meta و TikTok و Google و Snapchat في مصر والخليج.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ed",
+  "theme_color": "#f6f3ed",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
