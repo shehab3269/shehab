@@ -1303,6 +1303,122 @@
   line-height: 1.9;
 }
 
+/* ---------- 11. Editorial 3D Portrait Card (#about) & Live Avatar (#contact) ---------- */
+.portrait-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #17140f;
+  border: 1px solid rgba(255, 138, 61, 0.28);
+  box-shadow: 0 34px 70px -36px rgba(23, 20, 15, 0.68);
+  margin: 0 0 28px;
+  aspect-ratio: 3 / 3.7;
+  max-width: 400px;
+}
+.portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-card:hover img {
+  transform: scale(1.035);
+}
+.portrait-card__overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 56px 20px 18px;
+  background: linear-gradient(180deg, rgba(23, 20, 15, 0) 0%, rgba(23, 20, 15, 0.86) 62%, rgba(23, 20, 15, 0.96) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f6f3ed;
+}
+.portrait-card__info b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+.portrait-card__info small {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(246, 243, 237, 0.72);
+  margin-top: 2px;
+}
+.portrait-ig-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 77, 23, 0.2);
+  border: 1px solid rgba(255, 77, 23, 0.48);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.portrait-ig-pill:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+.portrait-ig-pill svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.cta-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.cta-avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent), #ff9c54);
+  box-shadow: 0 10px 24px -8px rgba(255, 77, 23, 0.65);
+}
+.cta-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid #17140f;
+}
+.cta-avatar::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  inset-inline-end: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid #17140f;
+  box-shadow: 0 0 8px #4ade80;
+}
+.cta-person .cta-live-badge {
+  margin-bottom: 0;
+}
+
 /* ---------- 10. Case Study Animated Impact Bar ---------- */
 .case-bar {
   height: 6px;

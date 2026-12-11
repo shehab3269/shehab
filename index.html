@@ -54,7 +54,7 @@
       "name": "Shehab Medhat",
       "alternateName": "شهاب مدحت",
       "url": "https://shehab-medhat.site/",
-      "image": "https://shehab-medhat.site/og-image.png",
+      "image": "https://shehab-medhat.site/assets/shehab-portrait.jpg",
       "jobTitle": "Marketing Manager & Performance Media Buyer",
       "description": "Marketing Manager at a marketing agency and Performance Media Buyer since 2021 specializing in Meta Ads, TikTok Ads, Google Ads, Snapchat Ads, ad creative strategy, and Flutter apps.",
       "email": "mailto:sm@shehab-medhat.site",
@@ -93,7 +93,7 @@
       "alternateName": "Shehab Medhat Performance Marketing & Media Buying",
       "url": "https://shehab-medhat.site/",
       "logo": "https://shehab-medhat.site/favicon.png",
-      "image": "https://shehab-medhat.site/og-image.png",
+      "image": "https://shehab-medhat.site/assets/shehab-portrait.jpg",
       "telephone": "+201032696923",
       "email": "sm@shehab-medhat.site",
       "founder": { "@id": "https://shehab-medhat.site/#person" },
@@ -516,8 +516,8 @@
     .content-band{ flex-direction:column; align-items:flex-start; }
   }
 </style>
-<link rel="stylesheet" href="assets/studio.css?v=2">
-<link rel="stylesheet" href="assets/creative.css?v=2">
+<link rel="stylesheet" href="assets/studio.css?v=3">
+<link rel="stylesheet" href="assets/creative.css?v=3">
 </head>
 <body>
 
@@ -937,11 +937,19 @@
           <p data-i18n="aboutP3">الشغل بيجمع التلاتة: بتعرف تقنّع الناس بالمحتوى، وتدّي الرسالة مساحة بإعلان مربح، وتظبّط التجربة التقنية والتتبع لحد ما العميل يشتري.</p>
         </div>
         <div>
-          <a class="ig-card rv" data-tilt="6" data-cursor-ar="إنستجرام ↗" data-cursor-en="Instagram ↗" href="https://www.instagram.com/shehab_medhatt/" target="_blank" rel="noopener">
-            <span class="ig-card-num">Instagram</span>
-            <span class="ig-card-handle">@shehab_medhatt</span>
-            <span class="ig-card-go" id="igGoEl" data-i18n="igGo">شوف الحساب ←</span>
-          </a>
+          <div class="portrait-card rv" data-tilt="5">
+            <img src="assets/shehab-portrait.jpg" alt="شهاب مدحت — Marketing Manager و Media Buyer" width="720" height="960" loading="lazy" decoding="async">
+            <div class="portrait-card__overlay">
+              <div class="portrait-card__info">
+                <b data-i18n="brand">شهاب مدحت</b>
+                <small data-i18n="portraitRole">Marketing Manager · Media Buyer</small>
+              </div>
+              <a class="portrait-ig-pill" href="https://www.instagram.com/shehab_medhatt/" target="_blank" rel="noopener me" aria-label="Instagram @shehab_medhatt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>@shehab_medhatt</span>
+              </a>
+            </div>
+          </div>
           <div class="timeline rv" id="timeline"></div>
         </div>
       </div>
@@ -983,7 +991,10 @@
     <div class="container">
       <div class="cta-grid">
         <div class="cta-main">
-          <span class="cta-live-badge"><i></i><span data-i18n="ctaLive">متاح لمشروعين جدد هذا الشهر · رد سريع</span></span>
+          <div class="cta-person">
+            <span class="cta-avatar"><img src="assets/shehab-avatar.jpg" alt="شهاب مدحت" width="48" height="48" loading="lazy" decoding="async"></span>
+            <span class="cta-live-badge"><i></i><span data-i18n="ctaLive">متاح لمشروعين جدد هذا الشهر · رد سريع</span></span>
+          </div>
           <h2 data-i18n="contactTitle">جاهز تحوّل إعلاناتك لمبيعات حقيقية؟</h2>
           <p class="cta-lede" data-i18n="contactLede">خلّيني أفحص حسابك الإعلاني مجاناً في 30 دقيقة — حتى لو ما اشتغلناش سوا، هتطلع بخطة عملية تقدر تطبقها تاني يوم.</p>
 
