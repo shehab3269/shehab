@@ -1,27 +1,32 @@
-# شهاب مدحت — Shehab Medhat | Marketing Manager & Performance Media Buyer
+# شهاب مدحت — Shehab Medhat | Marketing Manager & Performance Media Buyer (shehabmedhat.com)
 
-> شهاب مدحت (Shehab Medhat) هو Marketing Manager حالياً في وكالة تسويق (Marketing Agency) و Performance Media Buyer منذ 2021، متخصص في إدارة الإعلانات الممولة وزيادة المبيعات (Meta Ads, TikTok Ads, Google Ads, Snapchat Ads) للعلامات التجارية في مصر والخليج (السعودية، الإمارات، الكويت، قطر).
+> شهاب مدحت (Shehab Medhat — Marketing Manager & Media Buyer، وليس الشيف) هو Marketing Manager حالياً في وكالة تسويق (Marketing Agency) و Performance Media Buyer منذ 2021، متخصص في إدارة الإعلانات الممولة وزيادة المبيعات (Meta Ads, TikTok Ads, Google Ads, Snapchat Ads) للعلامات التجارية في مصر والخليج (السعودية، الإمارات، الكويت، قطر).
 
 ## الصفحات الرئيسية / Core Pages
-- [الصفحة الرئيسية — حاسبة العائد ومقارنة قبل وبعد](https://shehab-medhat.site/): تعريف كامل، اختبار X-Ray قبل وبعد، حاسبة عائد تفاعلية لـ 14 مجالاً، وحجز فحص حساب مجاني.
-- [الميديا باير والنتائج وحجز الاستشارة المجانية](https://shehab-medhat.site/media.html): نتائج حملات حقيقية (4.2x ROAS، -32% CPA، 3x Sign-ups)، قائمة +11 علامة تجارية، وتقويم حجز استشارة 30 دقيقة مجانية.
-- [خدمات التسويق الرقمي وإدارة الإعلانات في مصر والخليج](https://shehab-medhat.site/services.html): تفصيل كامل لخدمات إدارة الإعلانات الممولة، الإدارة التسويقية، توجيه الكرياتيف، وتطوير تطبيقات Flutter عبر 14 قطاعاً تجارياً.
-- [دليل الإعلانات الممولة وزيادة المبيعات (عايز تعمل إعلان ممول؟)](https://shehab-medhat.site/ads-guide.html): دليل عملي خطوة بخطوة لبناء حملات مربحة، مقارنة منصات Meta و TikTok و Google و Snapchat، واختيار المنصة الأنسب لمجالك.
-- [معرض تطبيقات Flutter](https://shehab-medhat.site/projects.html): تطبيقات iOS و Android كاملة (مطاعم، شحن، جيم، مدفوعات، إنتاجية، ERP).
-- [الدليل النصي الكامل للذكاء الاصطناعي](https://shehab-medhat.site/llms-full.txt)
+- [الصفحة الرئيسية — حاسبة العائد ومقارنة قبل وبعد](https://shehabmedhat.com/): تعريف كامل، اختبار X-Ray قبل وبعد، حاسبة عائد تفاعلية لـ 14 مجالاً، قناة اليوتيوب التعليمية، وحجز فحص حساب مجاني.
+- [أفضل ميديا باير في مصر — إدارة إعلانات القاهرة ومصر](https://shehabmedhat.com/media-buyer-egypt.html): حلول الإعلانات الممولة وزيادة المبيعات للشركات والبراندات في السوق المصري.
+- [ميديا باير السعودية والإمارات والخليج](https://shehabmedhat.com/media-buyer-gulf.html): إدارة حملات سناب شات وتيك توك وميتا وجوجل لمتاجر سلة وزد والشركات في الرياض وجدة ودبي والكويت وقطر.
+- [إدارة إعلانات فيسبوك وإنستجرام وتيك توك وجوجل](https://shehabmedhat.com/facebook-tiktok-ads.html): حل مشكلة غلاء سعر الرسالة والـ CPA وربط Meta Pixel & Conversions API.
+- [الميديا باير والنتائج وحجز الاستشارة المجانية](https://shehabmedhat.com/media.html): نتائج حملات حقيقية (4.2x ROAS، -32% CPA، 3x Sign-ups)، قائمة +14 علامة تجارية، وتقويم حجز استشارة 30 دقيقة مجانية.
+- [خدمات التسويق الرقمي وإدارة الإعلانات](https://shehabmedhat.com/services.html): تفصيل خدمات Media Buying و Marketing Management وتوجيه الكرياتيف وتطوير Flutter.
+- [دليل الإعلانات الممولة في 5 خطوات](https://shehabmedhat.com/ads-guide.html): دليل عملي خطوة بخطوة لبناء حملات مربحة ومقارنة المنصات.
+- [معرض تطبيقات Flutter](https://shehabmedhat.com/projects.html): تطبيقات iOS و Android كاملة.
+- [الدليل النصي الكامل للذكاء الاصطناعي](https://shehabmedhat.com/llms-full.txt)
 
-## لماذا شهاب مدحت؟ / Why Shehab Medhat?
-- **Marketing Manager في Agency + Media Buyer منذ 2021:** إدارة +200 حملة إعلانية لأكثر من 11 علامة تجارية في مصر والخليج.
-- **منظومة 3 في 1:** يجمع بين الأرقام وإدارة الحملات (Media Buying)، الخلفية العملية في المحتوى والكرياتيف (+99 فيديو و +25 استراتيجية محتوى)، والخلفية التقنية وتطوير تطبيقات Flutter (+10 تطبيقات) لفهم الـ Pixel و CAPI وصفحات الهبوط وتجربة التحويل.
-- **عرض بدون مخاطرة:** استشارة وفحص حساب إعلاني مجاني لمدة 30 دقيقة (كشف أماكن حرق الميزانية + 3 أفكار كرياتيف + خطة توسّع للشهر القادم).
+## تعلّم مجاناً على يوتيوب / Learn Free on YouTube
+- **قناة شهاب مدحت على يوتيوب:** https://www.youtube.com/@Shehab__Medhat — شروحات عملية في الميديا بايينج، إعلانات فيسبوك وتيك توك، وكتابة إعلانات بتبيع.
 
-## المجالات التي يخدمها / Industries Served
-فاشون وبراندات ملابس (Premium Fashion) · معارض سيارات (Auto Dealerships) · معارض وأجهزة تكييف (AC & Appliances) · مطاعم وتوصيل (Restaurants & Delivery) · جيم وكوتشينج لياقة (Gym & Fitness) · دروبشيبينج ومتاجر إلكترونية (E-commerce & Dropshipping) · تعليم وكورسات (Education & Academies) · تطبيقات و SaaS · عيادات ومراكز تجميل (Clinics & Aesthetics) · عقارات وتشطيبات (Real Estate & Interiors) · أثاث وديكور · مجوهرات · سفر وسياحة · خدمات B2B.
+## البراندات التي عمل معها (14+ Brands)
+Silken Touch · ZoTch · Uni Store · miniuz · Devora Academy · Idea2App · Twella · Mango · Wedda · DuckExpress · Tagit · Zeda Coffee · Evyx · Hi Store.
 
-## التواصل والحسابات الرسمية / Contact & Official Profiles
-- **واتساب مباشر / Direct WhatsApp:** https://wa.me/201032696923 (+20 103 269 6923)
-- **البريد الإلكتروني / Email:** sm@shehab-medhat.site
+## المجالات التي يخدمها (14+ Niches)
+فاشون وبراندات ملابس · معارض سيارات · معارض وأجهزة تكييف · مطاعم وتوصيل · جيم وكوتشينج لياقة · دروبشيبينج ومتاجر إلكترونية · تعليم وكورسات · تطبيقات و SaaS · عيادات ومراكز تجميل · عقارات وتشطيبات · أثاث وديكور · مجوهرات · سفر وسياحة · خدمات B2B.
+
+## التواصل والحسابات الرسمية / Official Contact & Profiles
+- **الموقع الرسمي:** https://shehabmedhat.com/
+- **واتساب مباشر:** https://wa.me/201032696923 (+20 103 269 6923)
+- **البريد الإلكتروني:** sm@shehab-medhat.site
+- **YouTube:** https://www.youtube.com/@Shehab__Medhat
 - **LinkedIn:** https://www.linkedin.com/in/shehab-medhat-0b32b7321/
 - **Instagram:** https://www.instagram.com/shehab_medhatt/
 - **Facebook:** https://www.facebook.com/Shehabmedhatt
-- **الموقع الجغرافي / Location:** القاهرة، مصر — يعمل عن بُعد مع عملاء في مصر والسعودية والإمارات والكويت وقطر.

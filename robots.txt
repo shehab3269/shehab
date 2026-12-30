@@ -1,9 +1,15 @@
-# Robots & AI Search Crawlers Configuration — shehab-medhat.site
+# Robots & AI Search Crawlers Configuration — shehabmedhat.com
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# Explicitly welcome AI Search & Answer Engines (GEO / AEO)
+# Explicitly welcome Search & AI Answer Engines (SEO + GEO + AEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -22,6 +28,10 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+User-agent: Meta-ExternalAgent
+Allow: /
+
 # Discovery
-Sitemap: https://shehab-medhat.site/sitemap.xml
-# AI Context: https://shehab-medhat.site/llms.txt
+Sitemap: https://shehabmedhat.com/sitemap.xml
+# RSS Feed: https://shehabmedhat.com/feed.xml
+# AI Context: https://shehabmedhat.com/llms.txt
